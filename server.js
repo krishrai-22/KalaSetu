@@ -29,8 +29,6 @@ const {
 } = require('./db/database');
 const { authMiddleware } = require('./middleware/auth');
 
-initDb();
-
 const uploadsDir = UPLOADS_DIR;
 if (!fs.existsSync(uploadsDir)) fs.mkdirSync(uploadsDir, { recursive: true });
 
@@ -60,39 +58,51 @@ if (hasReactBuild) {
 } else {
   app.use(express.static(path.join(__dirname, 'public')));
 }
-app.get('/uploads/:filename', (req, res, next) => {
-  const media = getUploadedMedia(req.params.filename);
-  if (!media || !media.data) return next();
-  res.setHeader('Content-Type', media.mime_type || 'image/jpeg');
-  res.setHeader('Cache-Control', 'public, max-age=31536000');
-  res.send(media.data);
+app.get('/uploads/:filename', async (req, res, next) => {
+  try {
+    const media = await getUploadedMedia(req.params.filename);
+    if (!media || !media.data) return next();
+    res.setHeader('Content-Type', media.mime_type || 'image/jpeg');
+    res.setHeader('Cache-Control', 'public, max-age=31536000');
+    res.send(media.data);
+  } catch (err) {
+    next(err);
+  }
 });
 
-function persistFileToDb(file) {
+async function persistFileToDb(file) {
   if (!file || !file.path) return;
   try {
     const buf = fs.readFileSync(file.path);
-    saveUploadedMedia(file.filename, file.mimetype, buf);
+    await saveUploadedMedia(file.filename, file.mimetype, buf);
   } catch (err) {
-    console.error('Failed to persist upload to SQLite:', err.message);
+    console.error('Failed to persist upload to database:', err.message);
   }
 }
 
 // Single image upload endpoint
-app.post('/api/upload', authMiddleware, upload.single('image'), (req, res) => {
-  if (!req.file) return res.status(400).json({ error: 'No image file provided' });
-  persistFileToDb(req.file);
-  res.json({ url: '/uploads/' + req.file.filename });
+app.post('/api/upload', authMiddleware, upload.single('image'), async (req, res, next) => {
+  try {
+    if (!req.file) return res.status(400).json({ error: 'No image file provided' });
+    await persistFileToDb(req.file);
+    res.json({ url: '/uploads/' + req.file.filename });
+  } catch (err) {
+    next(err);
+  }
 });
 
 // Multiple image upload endpoint
-app.post('/api/upload/multiple', authMiddleware, upload.array('images', 10), (req, res) => {
-  if (!req.files || req.files.length === 0) {
-    return res.status(400).json({ error: 'No image files provided' });
+app.post('/api/upload/multiple', authMiddleware, upload.array('images', 10), async (req, res, next) => {
+  try {
+    if (!req.files || req.files.length === 0) {
+      return res.status(400).json({ error: 'No image files provided' });
+    }
+    await Promise.all(req.files.map(persistFileToDb));
+    const urls = req.files.map(f => '/uploads/' + f.filename);
+    res.json({ urls });
+  } catch (err) {
+    next(err);
   }
-  req.files.forEach(persistFileToDb);
-  const urls = req.files.map(f => '/uploads/' + f.filename);
-  res.json({ urls });
 });
 
 // API Routes
@@ -124,19 +134,33 @@ app.get('*', (req, res) => {
   }
 });
 
-const server = app.listen(PORT, () => {
-  console.log(`\n  KalaSetu server running at http://localhost:${PORT}\n`);
-});
+let server;
+
+async function startServer() {
+  try {
+    await initDb();
+    server = app.listen(PORT, () => {
+      console.log(`\n  KalaSetu server running at http://localhost:${PORT}\n`);
+    });
+  } catch (err) {
+    console.error('Failed to initialize database and start server:', err);
+    process.exit(1);
+  }
+}
+
+startServer();
 
 function gracefulShutdown(signal) {
-  console.log(`Received ${signal}; flushing SQLite WAL and closing server...`);
+  console.log(`Received ${signal}; flushing database connections and closing server...`);
+  if (!server) {
+    checkpointDb().finally(() => process.exit(0));
+    return;
+  }
   server.close(() => {
-    checkpointDb();
-    process.exit(0);
+    checkpointDb().finally(() => process.exit(0));
   });
   setTimeout(() => {
-    checkpointDb();
-    process.exit(0);
+    checkpointDb().finally(() => process.exit(0));
   }, 3000).unref();
 }
 

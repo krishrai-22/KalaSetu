@@ -1,7 +1,7 @@
 const express = require('express');
 const fs = require('fs');
 const path = require('path');
-const { getDb, UPLOADS_DIR, saveUploadedMedia, getUploadedMedia } = require('../db/database');
+const { queryAll, UPLOADS_DIR, saveUploadedMedia, getUploadedMedia } = require('../db/database');
 
 const router = express.Router();
 
@@ -111,7 +111,7 @@ async function resolveImagePart(imagePath) {
       return { inlineData: { mimeType, data } };
     }
     if (imagePath.startsWith('/uploads/')) {
-      const media = getUploadedMedia(path.basename(imagePath));
+      const media = await getUploadedMedia(path.basename(imagePath));
       if (media && media.data) {
         return { inlineData: { mimeType: media.mime_type || 'image/jpeg', data: Buffer.from(media.data).toString('base64') } };
       }
@@ -410,7 +410,7 @@ async function generateStudioImages(imageUrl, prompts) {
       const mimeType = isPng ? 'image/png' : 'image/jpeg';
       const filename = `ai-studio-${Date.now()}-${idx + 1}${ext}`;
       fs.writeFileSync(path.join(uploadsDir, filename), buf);
-      saveUploadedMedia(filename, mimeType, buf);
+      await saveUploadedMedia(filename, mimeType, buf);
       return `/uploads/${filename}`;
     } catch (err) {
       clearTimeout(timer);
@@ -637,16 +637,15 @@ router.post('/buyer-search', async (req, res) => {
   const { query } = req.body;
   if (!query) return res.status(400).json({ error: 'query is required' });
 
-  const db = getDb();
   let artworks = [];
   try {
-    artworks = db.prepare(`
+    artworks = await queryAll(`
       SELECT a.*, u.name as seller_name, sp.city
       FROM artworks a
       JOIN users u ON a.seller_id = u.id
       LEFT JOIN seller_profiles sp ON sp.user_id = u.id
       WHERE a.status = 'active'
-    `).all();
+    `);
 
     if (!hasCloudflareConfig()) {
       return res.json({ mode: 'fallback', ...localBuyerSearchFallback(artworks, query) });
@@ -678,8 +677,6 @@ Return JSON with the matching artwork IDs ordered by relevance and a helpful 1-s
       warning: err.message,
       ...localBuyerSearchFallback(artworks, query)
     });
-  } finally {
-    db.close();
   }
 });
 

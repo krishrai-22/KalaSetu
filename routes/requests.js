@@ -1,20 +1,20 @@
 const express = require('express');
-const { getDb } = require('../db/database');
+const { queryAll, queryOne, withTransaction } = require('../db/database');
 const { authMiddleware } = require('../middleware/auth');
 
 const router = express.Router();
 
-function enrichRequestsWithMessages(db, requests) {
+async function enrichRequestsWithMessages(requests) {
   if (!requests || requests.length === 0) return requests;
   const reqIds = requests.map(r => r.id);
   const placeholders = reqIds.map(() => '?').join(',');
-  const msgRows = db.prepare(`
+  const msgRows = await queryAll(`
     SELECT rm.*, u.name as sender_name, u.role as sender_role
     FROM request_messages rm
     JOIN users u ON rm.sender_id = u.id
     WHERE rm.request_id IN (${placeholders})
     ORDER BY rm.created_at ASC, rm.id ASC
-  `).all(...reqIds);
+  `, reqIds);
 
   const byReq = new Map();
   for (const m of msgRows) {
@@ -49,10 +49,9 @@ function enrichRequestsWithMessages(db, requests) {
 }
 
 // GET /api/requests — list all custom request chats for the logged-in buyer
-router.get('/', authMiddleware, (req, res) => {
-  const db = getDb();
+router.get('/', authMiddleware, async (req, res) => {
   try {
-    const requests = db.prepare(`
+    const requests = await queryAll(`
       SELECT cr.*,
              b.name as buyer_name, b.email as buyer_email,
              s.name as seller_name, s.email as seller_email,
@@ -65,56 +64,54 @@ router.get('/', authMiddleware, (req, res) => {
       LEFT JOIN artworks a ON cr.artwork_id = a.id
       WHERE cr.buyer_id = ?
       ORDER BY cr.created_at DESC
-    `).all(req.user.id);
+    `, [req.user.id]);
 
-    enrichRequestsWithMessages(db, requests);
+    await enrichRequestsWithMessages(requests);
     const replied_count = requests.filter(r => r.seller_replied).length;
     res.json({ requests, count: requests.length, replied_count });
-  } finally {
-    db.close();
+  } catch (err) {
+    res.status(500).json({ error: err.message });
   }
 });
 
 // POST /api/requests — buyer sends a new custom craft request to a seller
-router.post('/', authMiddleware, (req, res) => {
+router.post('/', authMiddleware, async (req, res) => {
   const { seller_id, artwork_id } = req.body;
   const messageText = String(req.body.message || '').trim();
   if (!seller_id || !messageText) {
     return res.status(400).json({ error: 'seller_id and message are required' });
   }
 
-  const db = getDb();
   try {
-    const seller = db.prepare(`SELECT id FROM users WHERE id = ? AND role = 'seller'`).get(seller_id);
+    const seller = await queryOne(`SELECT id FROM users WHERE id = ? AND role = 'seller'`, [seller_id]);
     if (!seller) {
       return res.status(404).json({ error: 'Artisan seller not found' });
     }
 
-    const tx = db.transaction(() => {
-      const result = db.prepare(
-        `INSERT INTO custom_requests (buyer_id, seller_id, artwork_id, message, status) VALUES (?, ?, ?, ?, 'pending')`
-      ).run(req.user.id, seller_id, artwork_id || null, messageText);
+    const id = await withTransaction(async (tx) => {
+      const requestId = await tx.insertAndGetId(
+        `INSERT INTO custom_requests (buyer_id, seller_id, artwork_id, message, status) VALUES (?, ?, ?, ?, 'pending')`,
+        [req.user.id, seller_id, artwork_id || null, messageText]
+      );
 
-      const requestId = result.lastInsertRowid;
-      db.prepare(
-        `INSERT INTO request_messages (request_id, sender_id, message) VALUES (?, ?, ?)`
-      ).run(requestId, req.user.id, messageText);
+      await tx.execute(
+        `INSERT INTO request_messages (request_id, sender_id, message) VALUES (?, ?, ?)`,
+        [requestId, req.user.id, messageText]
+      );
 
       return requestId;
     });
 
-    const id = tx();
     res.status(201).json({ message: 'Custom request sent!', id });
-  } finally {
-    db.close();
+  } catch (err) {
+    res.status(500).json({ error: err.message });
   }
 });
 
 // GET /api/requests/:id/messages — view a single request conversation thread (buyer or seller)
-router.get('/:id/messages', authMiddleware, (req, res) => {
-  const db = getDb();
+router.get('/:id/messages', authMiddleware, async (req, res) => {
   try {
-    const cr = db.prepare(`
+    const cr = await queryOne(`
       SELECT cr.*,
              b.name as buyer_name, b.email as buyer_email,
              s.name as seller_name, s.email as seller_email,
@@ -126,59 +123,58 @@ router.get('/:id/messages', authMiddleware, (req, res) => {
       LEFT JOIN seller_profiles sp ON sp.user_id = s.id
       LEFT JOIN artworks a ON cr.artwork_id = a.id
       WHERE cr.id = ?
-    `).get(req.params.id);
+    `, [req.params.id]);
 
     if (!cr) return res.status(404).json({ error: 'Request not found' });
     if (Number(cr.buyer_id) !== Number(req.user.id) && Number(cr.seller_id) !== Number(req.user.id)) {
       return res.status(403).json({ error: 'Not authorized to view this conversation' });
     }
 
-    enrichRequestsWithMessages(db, [cr]);
+    await enrichRequestsWithMessages([cr]);
     res.json({ request: cr, messages: cr.messages });
-  } finally {
-    db.close();
+  } catch (err) {
+    res.status(500).json({ error: err.message });
   }
 });
 
 // POST /api/requests/:id/messages — send a follow-up chat message in an existing thread
-router.post('/:id/messages', authMiddleware, (req, res) => {
+router.post('/:id/messages', authMiddleware, async (req, res) => {
   const messageText = String(req.body.message || '').trim();
   if (!messageText) {
     return res.status(400).json({ error: 'message is required' });
   }
 
-  const db = getDb();
   try {
-    const cr = db.prepare('SELECT * FROM custom_requests WHERE id = ?').get(req.params.id);
+    const cr = await queryOne('SELECT * FROM custom_requests WHERE id = ?', [req.params.id]);
     if (!cr) return res.status(404).json({ error: 'Request not found' });
     if (Number(cr.buyer_id) !== Number(req.user.id) && Number(cr.seller_id) !== Number(req.user.id)) {
       return res.status(403).json({ error: 'Not authorized to message in this conversation' });
     }
 
-    const tx = db.transaction(() => {
-      const info = db.prepare(
-        'INSERT INTO request_messages (request_id, sender_id, message) VALUES (?, ?, ?)'
-      ).run(cr.id, req.user.id, messageText);
+    const { msgId, nextStatus } = await withTransaction(async (tx) => {
+      const id = await tx.insertAndGetId(
+        'INSERT INTO request_messages (request_id, sender_id, message) VALUES (?, ?, ?)',
+        [cr.id, req.user.id, messageText]
+      );
 
-      let nextStatus = cr.status;
+      let status = cr.status;
       if (Number(req.user.id) === Number(cr.seller_id) && cr.status === 'pending') {
-        nextStatus = 'accepted';
-        db.prepare('UPDATE custom_requests SET status = ? WHERE id = ?').run(nextStatus, cr.id);
+        status = 'accepted';
+        await tx.execute('UPDATE custom_requests SET status = ? WHERE id = ?', [status, cr.id]);
       }
-      return { msgId: info.lastInsertRowid, nextStatus };
+      return { msgId: id, nextStatus: status };
     });
 
-    const { msgId, nextStatus } = tx();
-    const inserted = db.prepare(`
+    const inserted = await queryOne(`
       SELECT rm.*, u.name as sender_name, u.role as sender_role
       FROM request_messages rm
       JOIN users u ON rm.sender_id = u.id
       WHERE rm.id = ?
-    `).get(msgId);
+    `, [msgId]);
 
     res.status(201).json({ message: inserted, status: nextStatus });
-  } finally {
-    db.close();
+  } catch (err) {
+    res.status(500).json({ error: err.message });
   }
 });
 

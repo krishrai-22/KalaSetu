@@ -9,6 +9,8 @@ services:
     envVars:
       - key: PORT
         value: 3000
+      - key: DATABASE_URL
+        sync: false
       # Uncomment below if you attach a Render Persistent Disk mounted at /data:
       # - key: DATA_DIR
       #   value: /data
