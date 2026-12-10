@@ -26,7 +26,16 @@
     "type": "git",
     "url": "git+https://github.com/krishrai-22/KalaSetu.git"
   },
-  "keywords": [],
+  "keywords": [
+    "kalasetu",
+    "indian-handicrafts",
+    "artisan-marketplace",
+    "react",
+    "express",
+    "supabase",
+    "postgresql",
+    "cloudflare-workers-ai"
+  ],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
