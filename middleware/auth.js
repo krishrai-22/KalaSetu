@@ -1,5 +1,5 @@
 const jwt = require('jsonwebtoken');
-const JWT_SECRET = 'kalasetu_secret_key_2024';
+const JWT_SECRET = process.env.JWT_SECRET || 'kalasetu_secret_key_2024';
 
 function authMiddleware(req, res, next) {
   const authHeader = req.headers.authorization;

@@ -7,6 +7,9 @@
     "start": "node server.js",
     "seed": "node db/seed.js"
   },
+  "engines": {
+    "node": ">=20.0.0"
+  },
   "dependencies": {
     "express": "^4.21.0",
     "better-sqlite3": "^11.6.0",

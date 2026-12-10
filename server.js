@@ -63,6 +63,7 @@ app.post('/api/upload/multiple', authMiddleware, upload.array('images', 10), (re
 });
 
 // API Routes
+app.get('/api/health', (req, res) => res.json({ ok: true }));
 app.use('/api/auth', require('./routes/auth'));
 app.use('/api/artworks', require('./routes/artworks'));
 app.use('/api/cart', require('./routes/cart'));
