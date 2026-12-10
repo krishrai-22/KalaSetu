@@ -5,6 +5,7 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
+    "build": "npm install --prefix client && npm run build --prefix client",
     "seed": "node db/seed.js"
   },
   "engines": {
@@ -17,5 +18,18 @@
     "jsonwebtoken": "^9.0.2",
     "multer": "^1.4.5-lts.1",
     "cors": "^2.8.5"
-  }
+  },
+  "devDependencies": {},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/krishrai-22/KalaSetu.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/krishrai-22/KalaSetu/issues"
+  },
+  "homepage": "https://github.com/krishrai-22/KalaSetu#readme"
 }

@@ -1,5 +1,6 @@
-# Dependencies
+# Dependencies & React build output
 node_modules/
+client/dist/
 
 # Environment secrets
 .env
