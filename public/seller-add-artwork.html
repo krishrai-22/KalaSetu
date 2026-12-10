@@ -1,0 +1,1113 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KalaSetu Seller — Add New Artwork</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#6E091C',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#8E2430',
+        'light-on-primary-container': '#FFA4A6',
+        'light-secondary': '#456274',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C5E4F9',
+        'light-on-secondary-container': '#496679',
+        'light-tertiary': '#003E32',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#005747',
+        'light-on-tertiary-container': '#85CBB6',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FCF8F7',
+        'light-on-background': '#1C1B1B',
+        'light-surface': '#FCF8F7',
+        'light-surface-dim': '#DDD9D8',
+        'light-surface-bright': '#FCF8F7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F3F2',
+        'light-surface-container': '#F1EDEC',
+        'light-surface-container-high': '#EBE7E6',
+        'light-surface-container-highest': '#E5E2E1',
+        'light-on-surface': '#1C1B1B',
+        'light-surface-variant': '#FBDBDB',
+        'light-on-surface-variant': '#574142',
+        'light-outline': '#8A7171',
+        'light-outline-variant': '#DEBFBF',
+        'light-inverse-surface': '#313030',
+        'light-inverse-on-surface': '#F4F0EF',
+        'light-inverse-primary': '#FFB3B4',
+        'dark-primary': '#FFB3B4',
+        'dark-on-primary': '#670317',
+        'dark-primary-container': '#8E2430',
+        'dark-on-primary-container': '#FFA4A6',
+        'dark-secondary': '#ACCBE0',
+        'dark-on-secondary': '#153444',
+        'dark-secondary-container': '#2D4A5C',
+        'dark-on-secondary-container': '#9BB9CE',
+        'dark-tertiary': '#8ED4BF',
+        'dark-on-tertiary': '#00382D',
+        'dark-tertiary-container': '#005747',
+        'dark-on-tertiary-container': '#85CBB6',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#141313',
+        'dark-on-background': '#E5E2E1',
+        'dark-surface': '#141313',
+        'dark-surface-dim': '#141313',
+        'dark-surface-bright': '#3A3939',
+        'dark-surface-container-lowest': '#0E0E0E',
+        'dark-surface-container-low': '#1C1B1B',
+        'dark-surface-container': '#201F1F',
+        'dark-surface-container-high': '#2A2A29',
+        'dark-surface-container-highest': '#353434',
+        'dark-on-surface': '#E5E2E1',
+        'dark-surface-variant': '#574142',
+        'dark-on-surface-variant': '#DEBFBF',
+        'dark-outline': '#A58A8A',
+        'dark-outline-variant': '#574142',
+        'dark-inverse-surface': '#E5E2E1',
+        'dark-inverse-on-surface': '#313030',
+        'dark-inverse-primary': '#A73741',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-lift': '220ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-lift': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-lift': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Space+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary selection:text-light-on-primary">
+  <div class="min-h-[1024px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Studio Navigation Header -->
+    <header class="sticky top-0 z-30 w-full border-b border-light-outline-variant bg-light-surface">
+      <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md lg:px-gutter-xl">
+        <a href="/seller-landing.html" class="inline-flex items-center gap-gutter-sm rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+          <img src="/images/kalasetu-logo.png" alt="KalaSetu" class="h-10 w-auto object-contain">
+          <span class="rounded-full bg-light-surface-container-low border border-light-outline-variant px-2 py-0.5 font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">Seller</span>
+        </a>
+
+        <nav aria-label="Seller Studio navigation" class="flex flex-wrap items-center gap-gutter-xs lg:gap-gutter-sm">
+          <a href="/seller-dashboard.html" class="inline-flex items-center gap-gutter-xs rounded-full px-gutter-md py-2 text-light-on-surface-variant hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">dashboard</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Overview</span>
+          </a>
+          <a href="/seller-listings.html" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-primary px-gutter-md py-2 text-light-on-primary">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">inventory_2</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Listings</span>
+            <span id="nav-listings-count" class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">0</span>
+          </a>
+          <a href="/seller-orders.html" class="inline-flex items-center gap-gutter-xs rounded-full px-gutter-md py-2 text-light-on-surface-variant hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">local_shipping</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Orders</span>
+            <span id="nav-orders-count" class="rounded-full px-2 py-0.5 font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">0</span>
+          </a>
+          <a href="/seller-requests.html" class="inline-flex items-center gap-gutter-xs rounded-full px-gutter-md py-2 text-light-on-surface-variant hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">chat_bubble_outline</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Requests</span>
+            <span id="nav-requests-count" class="rounded-full px-2 py-0.5 font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">0</span>
+          </a>
+          <a href="/seller-payouts.html" class="inline-flex items-center gap-gutter-xs rounded-full px-gutter-md py-2 text-light-on-surface-variant hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">account_balance_wallet</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Payouts</span>
+          </a>
+          <a href="/seller-profile.html" class="inline-flex items-center gap-gutter-xs rounded-full px-gutter-md py-2 text-light-on-surface-variant hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">storefront</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Profile</span>
+          </a>
+        </nav>
+
+        <!-- Right: Studio Profile Picture with Hover Sign Out Menu -->
+        <div class="group relative">
+          <button type="button" aria-label="Studio account menu" class="flex items-center gap-gutter-sm rounded-full p-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <img id="menu-seller-avatar" src="/images/artisans/meera-devi.jpg" alt="Meera Devi" class="h-9 w-9 rounded-full object-cover border border-light-outline-variant shrink-0">
+          </button>
+          <div class="invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition-opacity duration-state-change absolute right-0 top-full pt-gutter-xs z-40 w-52">
+            <div class="flex flex-col gap-gutter-xs rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-sm shadow-md">
+              <div class="border-b border-light-outline-variant px-gutter-sm pb-gutter-xs">
+                <p id="menu-seller-name" class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Meera Devi</p>
+                <p id="menu-studio-name" class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Azamgarh Black Clay</p>
+              </div>
+              <a href="/seller-login.html" class="inline-flex items-center gap-gutter-sm rounded-md px-gutter-sm py-2 font-label text-label-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">logout</span>
+                <span data-design-text-token="label-sm">Sign out</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Add Artwork Composer -->
+    <main class="flex-1 px-gutter-lg py-gutter-xl lg:px-gutter-xl">
+      <div class="mx-auto flex max-w-7xl flex-col gap-gutter-xl">
+
+        <!-- Page Header -->
+        <header class="flex flex-col gap-gutter-md sm:flex-row sm:items-center sm:justify-between border-b border-light-outline-variant pb-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <a href="/seller-listings.html" class="inline-flex w-fit items-center gap-gutter-xs font-label text-label-sm text-light-primary hover:underline">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_back</span>
+              <span data-design-text-token="label-sm">Back to Listings</span>
+            </a>
+            <h1 id="page-title-heading" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Add New Artwork</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Upload your artwork photo(s), click Enhance with AI below your photos, or talk/chat with Studio AI to write from scratch or edit any detail.</p>
+          </div>
+        </header>
+
+        <!-- Two-Column Workspace: Left Form + Right Talking AI Assistant -->
+        <div class="grid grid-cols-1 gap-gutter-xl lg:grid-cols-12 items-start">
+
+          <!-- Left Column: Listing Form -->
+          <form onsubmit="handlePublish(event)" class="lg:col-span-7 flex flex-col gap-gutter-lg rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xl shadow-sm">
+
+            <!-- 1. Multi-Photo Capture -->
+            <section class="flex flex-col gap-gutter-md border-b border-light-outline-variant pb-gutter-lg">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-sm">
+                  <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Artwork Photos</h2>
+                  <span id="photo-count-badge" class="rounded-full bg-light-surface-container-low border border-light-outline-variant px-2.5 py-0.5 font-mono text-mono-sm text-light-on-surface-variant tabular-nums">0 / 8 photos</span>
+                </div>
+                <p class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Upload multiple photos (angles, close-ups, lifestyle shots). The first photo is your cover image.</p>
+              </div>
+
+              <div id="photo-drop-zone" ondragover="handlePhotoDragOver(event)" ondragleave="handlePhotoDragLeave(event)" ondrop="handlePhotoDrop(event)" class="flex flex-col gap-gutter-md rounded-md border border-dashed border-light-outline-variant bg-light-surface-container-low p-gutter-md transition-colors duration-state-change">
+                <div class="flex flex-col sm:flex-row items-center gap-gutter-md">
+                  <div id="photo-preview-box" class="relative flex h-36 w-full sm:w-44 shrink-0 items-center justify-center overflow-hidden rounded-md bg-light-surface-container-lowest border border-light-outline-variant">
+                    <div id="photo-empty-state" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant p-gutter-sm text-center">
+                      <span class="material-symbols-outlined text-headline-md" aria-hidden="true">add_photo_alternate</span>
+                      <span class="font-label text-label-sm" data-design-text-token="label-sm">No photos yet</span>
+                    </div>
+                    <img id="photo-preview-img" src="/images/crafts/black-clay.svg" alt="Cover artwork preview" class="hidden h-full w-full object-contain">
+                    <span id="cover-preview-pill" class="hidden absolute left-2 top-2 rounded-full bg-light-primary px-2 py-0.5 font-mono text-mono-sm text-light-on-primary">Cover</span>
+                  </div>
+
+                  <div class="flex flex-1 flex-col gap-gutter-sm">
+                    <div class="flex flex-wrap items-center gap-gutter-sm">
+                      <input id="photo-file-input" type="file" accept="image/*" multiple class="hidden" onchange="handleFileSelected(this)">
+                      <input id="camera-file-input" type="file" accept="image/*" capture="environment" class="hidden" onchange="handleFileSelected(this)">
+                      <button type="button" onclick="document.getElementById('photo-file-input').click()" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-primary px-gutter-md py-2 font-label text-label-sm text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-body-md" aria-hidden="true">upload</span>
+                        <span data-design-text-token="label-sm">Upload Photos</span>
+                      </button>
+                      <button type="button" id="capture-photo-btn" onclick="openCameraCapture()" class="inline-flex items-center gap-gutter-xs rounded-full border border-light-primary bg-light-surface-container-lowest px-gutter-md py-2 font-label text-label-sm text-light-primary hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-body-md" aria-hidden="true">photo_camera</span>
+                        <span data-design-text-token="label-sm">Capture Photo</span>
+                      </button>
+
+                    </div>
+                    <p id="photo-ai-status" class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
+                      Select one or more files or drag &amp; drop photos here (up to 8).
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Uploaded Thumbnails Grid -->
+                <div id="photo-gallery-strip" class="hidden grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant"></div>
+              </div>
+
+              <!-- Single Visible AI Action Bar Below Photos -->
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm">
+                <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Auto-fill title, category, price &amp; description from your photos</span>
+                <button type="button" id="ai-autofill-btn" onclick="runAiFullListing()" class="inline-flex items-center gap-gutter-xs rounded-full border border-light-primary bg-light-surface-container-lowest px-gutter-lg py-2 font-label text-label-sm text-light-primary hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change shrink-0">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">auto_awesome</span>
+                  <span id="ai-autofill-label" data-design-text-token="label-sm">Enhance with AI</span>
+                </button>
+              </div>
+            </section>
+
+            <!-- 2. Product Name -->
+            <section class="flex flex-col gap-gutter-xs">
+              <label for="artwork-name" class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Product Name</label>
+              <input id="artwork-name" type="text" required placeholder="Enter artwork title or let AI fill from your photo" class="w-full rounded-md border border-light-outline-variant bg-light-surface px-gutter-md py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:outline-none focus:ring-1 focus:ring-light-primary">
+            </section>
+
+            <!-- 3. Product Type & Art Style -->
+            <section class="flex flex-col gap-gutter-sm">
+              <div class="flex flex-col">
+                <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Product Type &amp; Art Style</span>
+                <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Choose manually or auto-fill from your uploaded artwork photo</span>
+              </div>
+
+              <div class="grid grid-cols-1 gap-gutter-md sm:grid-cols-2">
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="artwork-product-type" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Product Type</label>
+                  <select id="artwork-product-type" required class="w-full rounded-md border border-light-outline-variant bg-light-surface px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:outline-none focus:ring-1 focus:ring-light-primary">
+                    <option value>Select product type</option>
+                    <option value="Vessel / Pitcher">Vessel / Pitcher</option>
+                    <option value="Tableware &amp; Bowls">Tableware &amp; Bowls</option>
+                    <option value="Wall Hanging / Painting">Wall Hanging / Painting</option>
+                    <option value="Sculpture / Figurine">Sculpture / Figurine</option>
+                    <option value="Handloom Textile / Shawl">Handloom Textile / Shawl</option>
+                    <option value="Home Decor &amp; Lamps">Home Decor &amp; Lamps</option>
+                    <option value="Jewelry &amp; Ornament">Jewelry &amp; Ornament</option>
+                  </select>
+                </div>
+
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="artwork-artstyle" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Art Style</label>
+                  <select id="artwork-artstyle" required onchange="toggleCustomArtStyle()" class="w-full rounded-md border border-light-outline-variant bg-light-surface px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:outline-none focus:ring-1 focus:ring-light-primary">
+                    <option value>Select art style</option>
+                    <option value="Nizamabad Black Clay">Nizamabad Black Clay</option>
+                    <option value="Terracotta Relief">Terracotta Relief</option>
+                    <option value="Blue Pottery (Jaipur)">Blue Pottery (Jaipur)</option>
+                    <option value="Madhubani Folk">Madhubani Folk</option>
+                    <option value="Warli Tribal Art">Warli Tribal Art</option>
+                    <option value="Gond Folk Art">Gond Folk Art</option>
+                    <option value="Kalamkari">Kalamkari</option>
+                    <option value="Tanjore Painting">Tanjore Painting</option>
+                    <option value="Phad Painting">Phad Painting</option>
+                    <option value="Pattachitra">Pattachitra</option>
+                    <option value="Kutch Rogan Art">Kutch Rogan Art</option>
+                    <option value="Dhokra Brass Casting">Dhokra Brass Casting</option>
+                    <option value="Bidriware">Bidriware</option>
+                    <option value="Channapatna Lacquerware">Channapatna Lacquerware</option>
+                    <option value="Pochampally Ikat">Pochampally Ikat</option>
+                    <option value="Banarasi Handloom">Banarasi Handloom</option>
+                    <option value="Kashmiri Walnut">Kashmiri Walnut</option>
+                    <option value="Bamboo &amp; Cane Craft">Bamboo &amp; Cane Craft</option>
+                    <option value="Stone Carving">Stone Carving</option>
+                    <option value="Other">Other</option>
+                  </select>
+                  <input id="artwork-artstyle-other" type="text" placeholder="Specify your art style (optional)" class="hidden mt-1 w-full rounded-md border border-light-outline-variant bg-light-surface px-gutter-md py-2 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:outline-none focus:ring-1 focus:ring-light-primary">
+                </div>
+              </div>
+              <span id="category-ai-note" class="hidden font-body text-label-sm text-light-secondary" data-design-text-token="label-sm"></span>
+            </section>
+
+            <!-- 4. Price & Available Stock -->
+            <div class="grid grid-cols-1 gap-gutter-md sm:grid-cols-2">
+              <section class="flex flex-col gap-gutter-xs">
+                <label for="artwork-price" class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Price (INR ₹)</label>
+                <input id="artwork-price" type="number" required placeholder="e.g. 4200 (0% commission deducted)" class="w-full rounded-md border border-light-outline-variant bg-light-surface px-gutter-md py-2.5 font-mono text-body-md text-light-on-surface placeholder:text-light-outline tabular-nums focus:border-light-primary focus:outline-none focus:ring-1 focus:ring-light-primary">
+                <span id="price-ai-note" class="hidden font-body text-label-sm text-light-secondary" data-design-text-token="label-sm"></span>
+              </section>
+
+              <section class="flex flex-col gap-gutter-xs">
+                <label for="artwork-stock" class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Available Stock / Quantity</label>
+                <input id="artwork-stock" type="number" min="1" step="1" value="1" required placeholder="e.g. 5 units in studio" class="w-full rounded-md border border-light-outline-variant bg-light-surface px-gutter-md py-2.5 font-mono text-body-md text-light-on-surface placeholder:text-light-outline tabular-nums focus:border-light-primary focus:outline-none focus:ring-1 focus:ring-light-primary">
+                <span id="stock-ai-note" class="hidden font-body text-label-sm text-light-secondary" data-design-text-token="label-sm"></span>
+              </section>
+            </div>
+
+            <!-- 5. Description -->
+            <section class="flex flex-col gap-gutter-xs">
+              <label for="artwork-description" class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Description</label>
+              <textarea id="artwork-description" rows="4" required placeholder="Describe materials, craft technique, and dimensions—or ask Studio AI to write it from your photo" class="w-full rounded-md border border-light-outline-variant bg-light-surface px-gutter-md py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:outline-none focus:ring-1 focus:ring-light-primary"></textarea>
+            </section>
+
+            <!-- Publish Feedback -->
+            <div id="publish-status" class="hidden rounded-md border border-light-outline-variant bg-light-surface-container-low p-gutter-md">
+              <p class="font-body text-body-md text-light-primary" data-design-text-token="body-md">Artwork published to your KalaSetu storefront with 0% commission!</p>
+            </div>
+
+            <!-- Submit Row -->
+            <div class="flex flex-wrap items-center justify-end gap-gutter-md border-t border-light-outline-variant pt-gutter-lg">
+              <button type="button" onclick="saveAsDraft()" class="inline-flex items-center justify-center rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-lg py-3 font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low">
+                <span data-design-text-token="label-lg">Save Draft</span>
+              </button>
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary px-gutter-lg py-3 text-light-on-primary transition-colors duration-state-change hover:bg-light-primary-container">
+                <span id="publish-btn-label" class="font-label text-label-lg" data-design-text-token="label-lg">Publish Listing</span>
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+          </form>
+
+          <!-- Right Column: Talking System (Cloudflare Multimodal Voice & Chat AI Assistant) -->
+          <aside aria-label="AI Talking Assistant" class="lg:col-span-5 flex flex-col justify-between rounded-lg border border-light-outline-variant bg-light-surface-container-lowest shadow-sm overflow-hidden">
+            <div class="flex flex-col gap-gutter-sm border-b border-light-outline-variant bg-light-surface-container-low px-gutter-lg py-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">record_voice_over</span>
+                  <div class="flex flex-col">
+                    <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Talk to Studio AI</h2>
+                    <span id="ai-engine-badge" class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">Cloudflare AI + Voice</span>
+                  </div>
+                </div>
+                <button type="button" id="voice-mic-btn" onclick="toggleVoiceInput()" aria-label="Speak in your language" class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+                  <span id="voice-mic-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">mic</span>
+                </button>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <label for="voice-lang" class="font-label text-label-sm text-light-on-surface-variant">Voice Language:</label>
+                <select id="voice-lang" class="rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-1 font-label text-label-sm text-light-on-surface focus:border-light-primary focus:outline-none">
+                  <option value="hi" data-bcp="hi-IN">हिन्दी (Hindi)</option>
+                  <option value="en" data-bcp="en-IN">English (India)</option>
+                  <option value="mr" data-bcp="mr-IN">मराठी (Marathi)</option>
+                  <option value="ta" data-bcp="ta-IN">தமிழ் (Tamil)</option>
+                  <option value="te" data-bcp="te-IN">తెలుగు (Telugu)</option>
+                  <option value="bn" data-bcp="bn-IN">বাংলা (Bengali)</option>
+                  <option value="gu" data-bcp="gu-IN">ગુજરાતી (Gujarati)</option>
+                  <option value="kn" data-bcp="kn-IN">ಕನ್ನಡ (Kannada)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Conversation Log -->
+            <div id="ai-chat-log" class="flex flex-col gap-gutter-md p-gutter-lg min-h-80 max-h-96 overflow-y-auto">
+              <div class="flex flex-col items-start gap-gutter-xs max-w-md">
+                <span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">Studio AI</span>
+                <div class="rounded-lg rounded-tl-sm border border-light-outline-variant bg-light-surface-container-low p-gutter-md">
+                  <p class="font-body text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md">
+                    Upload your photo(s), then tell me or tap the mic to write a brand-new listing from your photo (e.g. &#34;Write a complete listing from this photo&#34;)—or ask me to change any detail (e.g. &#34;Set price to ₹4,500 and mention food-safe clay&#34;).
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Voice / Text Instruction Input -->
+            <form onsubmit="applyAiInstruction(event)" class="flex flex-col gap-gutter-sm border-t border-light-outline-variant bg-light-surface p-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <input id="ai-talk-input" type="text" placeholder="Write from photo, or tell AI what to change..." class="flex-1 rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:outline-none focus:ring-1 focus:ring-light-primary">
+                <button type="submit" class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-primary px-gutter-md py-2.5 font-label text-label-lg text-light-on-primary hover:bg-light-primary-container">
+                  <span data-design-text-token="label-lg">Apply</span>
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">send</span>
+                </button>
+              </div>
+            </form>
+          </aside>
+
+        </div>
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Camera Capture Modal -->
+  <div id="camera-capture-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-gutter-md backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="camera-modal-title">
+    <div class="flex w-full max-w-xl flex-col gap-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg shadow-lg">
+      <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">photo_camera</span>
+          <h3 id="camera-modal-title" class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Capture Artwork Photo</h3>
+        </div>
+        <button type="button" onclick="closeCameraCapture()" aria-label="Close camera" class="inline-flex h-8 w-8 items-center justify-center rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="relative flex items-center justify-center overflow-hidden rounded-md border border-light-outline-variant bg-black/90">
+        <video id="camera-video" autoplay playsinline muted class="w-full max-h-[58vh] object-contain"></video>
+        <canvas id="camera-canvas" class="hidden"></canvas>
+      </div>
+
+      <p id="camera-modal-status" class="hidden font-body text-label-sm text-light-error"></p>
+
+      <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-xs">
+        <button type="button" onclick="switchCameraFacing()" class="inline-flex items-center gap-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-2 font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">cameraswitch</span>
+          <span>Switch Camera</span>
+        </button>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" onclick="closeCameraCapture()" class="inline-flex items-center justify-center rounded-full border border-light-outline-variant px-gutter-md py-2 font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low">
+            Cancel
+          </button>
+          <button type="button" id="camera-snap-btn" onclick="captureCameraSnapshot()" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-primary px-gutter-lg py-2 font-label text-label-sm text-light-on-primary hover:bg-light-primary-container">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">camera</span>
+            <span>Take Photo</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script src="/js/api.js"></script>
+  <script>
+    (function checkSeller() {
+      var user = KalaSetu.getUser();
+      if (!KalaSetu.isLoggedIn() || !user || user.role !== 'seller') {
+        window.location.href = '/seller-login.html';
+      }
+    })();
+
+    var uploadedImageUrls = [];
+    var MAX_PHOTOS = 8;
+
+    var editArtworkId = new URLSearchParams(window.location.search).get('id');
+
+    var fullListingVariant = 0;
+    var isRecording = false;
+    var mediaRecorder = null;
+    var audioChunks = [];
+    var speechRec = null;
+    var aiStatusInfo = { llm_configured: false };
+
+    (async function initPage() {
+      KalaSetu.syncSellerHeader();
+      try {
+        aiStatusInfo = await KalaSetu.getAiStatus();
+        var badge = document.getElementById('ai-engine-badge');
+        if (badge) {
+          badge.textContent = aiStatusInfo.llm_configured
+            ? 'Cloudflare AI · Photo + Voice Live'
+            : 'Studio AI · Configure Cloudflare AI in .env';
+        }
+      } catch {}
+
+      if (editArtworkId) {
+        try {
+          var data = await KalaSetu.getArtwork(editArtworkId);
+          var art = data.artwork;
+          document.title = 'KalaSetu Seller — Edit ' + art.title;
+          document.getElementById('page-title-heading').textContent = 'Edit Artwork';
+          document.getElementById('publish-btn-label').textContent = 'Save Changes';
+          document.getElementById('artwork-name').value = art.title || '';
+          document.getElementById('artwork-product-type').value = art.product_type || '';
+          setArtStyleValue(art.art_style || '');
+          document.getElementById('artwork-price').value = art.price || '';
+          document.getElementById('artwork-stock').value = (art.stock !== undefined && art.stock !== null) ? art.stock : 1;
+          document.getElementById('artwork-description').value = art.description || '';
+          var imgs = (art.images && art.images.length > 0) ? art.images : (art.image_url ? [art.image_url] : []);
+          uploadedImageUrls = imgs.slice(0, MAX_PHOTOS);
+          renderPhotoGallery();
+        } catch (err) {
+          document.getElementById('photo-ai-status').textContent = 'Could not load artwork: ' + err.message;
+        }
+      }
+    })();
+
+    function toggleCustomArtStyle() {
+      var sel = document.getElementById('artwork-artstyle');
+      var otherInput = document.getElementById('artwork-artstyle-other');
+      if (!sel || !otherInput) return;
+      if (sel.value === 'Other') {
+        otherInput.classList.remove('hidden');
+      } else {
+        otherInput.classList.add('hidden');
+      }
+    }
+
+    function setArtStyleValue(val) {
+      var sel = document.getElementById('artwork-artstyle');
+      var otherInput = document.getElementById('artwork-artstyle-other');
+      if (!sel) return;
+      if (!val) { sel.value = ''; toggleCustomArtStyle(); return; }
+      var hasOption = Array.from(sel.options).some(function (o) { return o.value === val; });
+      if (hasOption) {
+        sel.value = val;
+        if (otherInput) otherInput.value = '';
+      } else {
+        sel.value = 'Other';
+        if (otherInput) otherInput.value = val;
+      }
+      toggleCustomArtStyle();
+    }
+
+    function getSelectedArtStyle() {
+      var sel = document.getElementById('artwork-artstyle');
+      var otherInput = document.getElementById('artwork-artstyle-other');
+      if (!sel) return '';
+      if (sel.value === 'Other' && otherInput && otherInput.value.trim()) {
+        return otherInput.value.trim();
+      }
+      return sel.value;
+    }
+
+    function getCurrentFormContext() {
+      return {
+        title: document.getElementById('artwork-name').value.trim(),
+        product_type: document.getElementById('artwork-product-type').value,
+        art_style: document.getElementById('artwork-artstyle').value,
+        price: document.getElementById('artwork-price').value,
+        stock: document.getElementById('artwork-stock').value,
+        description: document.getElementById('artwork-description').value.trim(),
+        image_url: uploadedImageUrls[0] || null,
+        image_urls: uploadedImageUrls
+      };
+    }
+
+    function renderPhotoGallery() {
+      var badge = document.getElementById('photo-count-badge');
+      var previewImg = document.getElementById('photo-preview-img');
+      var emptyState = document.getElementById('photo-empty-state');
+      var coverPill = document.getElementById('cover-preview-pill');
+      var strip = document.getElementById('photo-gallery-strip');
+
+      badge.textContent = uploadedImageUrls.length + ' / ' + MAX_PHOTOS + ' photos';
+
+      if (uploadedImageUrls.length === 0) {
+        emptyState.classList.remove('hidden');
+        previewImg.classList.add('hidden');
+        coverPill.classList.add('hidden');
+        strip.classList.add('hidden');
+        strip.innerHTML = '';
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      previewImg.src = uploadedImageUrls[0];
+      previewImg.classList.remove('hidden');
+      coverPill.classList.remove('hidden');
+      strip.classList.remove('hidden');
+      strip.innerHTML = '';
+
+      uploadedImageUrls.forEach(function (url, idx) {
+        var card = document.createElement('div');
+        card.className = 'relative flex flex-col gap-1 rounded-md border ' + (idx === 0 ? 'border-2 border-light-primary bg-light-surface-container-lowest' : 'border-light-outline-variant bg-light-surface-container-lowest') + ' p-1.5';
+
+        var imgWrap = document.createElement('div');
+        imgWrap.className = 'relative h-24 w-full overflow-hidden rounded-sm bg-light-surface-container-low';
+        var img = document.createElement('img');
+        img.src = url;
+        img.alt = 'Artwork photo ' + (idx + 1);
+        img.className = 'h-full w-full object-contain';
+        imgWrap.appendChild(img);
+
+        var isAi = KalaSetu.isAiEnhancedImage(url);
+        var sourceBadge = document.createElement('span');
+        sourceBadge.className = 'absolute left-1 bottom-1 rounded-full px-1.5 py-0.5 font-mono text-[10px] font-medium shadow-sm ' +
+          (isAi ? 'bg-light-secondary-container/95 text-light-on-secondary-container' : 'bg-light-surface/95 text-light-on-surface border border-light-outline-variant');
+        sourceBadge.textContent = isAi ? 'AI Enhanced' : 'Original';
+        imgWrap.appendChild(sourceBadge);
+
+        var removeBtn = document.createElement('button');
+        removeBtn.type = 'button';
+        removeBtn.title = 'Remove photo';
+        removeBtn.className = 'absolute right-1 top-1 inline-flex h-6 w-6 items-center justify-center rounded-full bg-light-on-surface/80 text-light-surface hover:bg-light-error transition-colors';
+        removeBtn.innerHTML = '<span class="material-symbols-outlined text-label-sm" aria-hidden="true">close</span>';
+        removeBtn.addEventListener('click', function () {
+          uploadedImageUrls.splice(idx, 1);
+          renderPhotoGallery();
+          document.getElementById('photo-ai-status').textContent = uploadedImageUrls.length > 0
+            ? uploadedImageUrls.length + ' photo(s) ready.'
+            : 'All photos removed. Upload photos to begin.';
+        });
+        imgWrap.appendChild(removeBtn);
+
+        var footer = document.createElement('div');
+        footer.className = 'flex items-center justify-between gap-1 px-0.5';
+
+        if (idx === 0) {
+          var coverTag = document.createElement('span');
+          coverTag.className = 'font-mono text-mono-sm text-light-primary';
+          coverTag.textContent = 'Cover';
+          footer.appendChild(coverTag);
+        } else {
+          var setCoverBtn = document.createElement('button');
+          setCoverBtn.type = 'button';
+          setCoverBtn.className = 'font-label text-label-sm text-light-secondary hover:underline';
+          setCoverBtn.textContent = 'Set cover';
+          setCoverBtn.addEventListener('click', function () {
+            var chosen = uploadedImageUrls.splice(idx, 1)[0];
+            uploadedImageUrls.unshift(chosen);
+            renderPhotoGallery();
+          });
+          footer.appendChild(setCoverBtn);
+        }
+
+        var numTag = document.createElement('span');
+        numTag.className = 'font-mono text-mono-sm text-light-on-surface-variant tabular-nums';
+        numTag.textContent = '#' + (idx + 1);
+        footer.appendChild(numTag);
+
+        card.appendChild(imgWrap);
+        card.appendChild(footer);
+        strip.appendChild(card);
+      });
+    }
+
+
+
+    async function uploadSelectedFileList(fileList) {
+      var files = Array.prototype.slice.call(fileList || []).filter(function (f) {
+        return f.type && f.type.startsWith('image/');
+      });
+      if (files.length === 0) return;
+
+      var remaining = MAX_PHOTOS - uploadedImageUrls.length;
+      if (remaining <= 0) {
+        document.getElementById('photo-ai-status').textContent = 'Maximum ' + MAX_PHOTOS + ' photos already added.';
+        return;
+      }
+      var batch = files.slice(0, remaining);
+      document.getElementById('photo-ai-status').textContent = 'Uploading ' + batch.length + ' photo(s)...';
+
+      try {
+        var urls = batch.length === 1
+          ? [await KalaSetu.uploadImage(batch[0])]
+          : await KalaSetu.uploadMultipleImages(batch);
+        uploadedImageUrls = uploadedImageUrls.concat(urls);
+        renderPhotoGallery();
+        var skipped = files.length - batch.length;
+        document.getElementById('photo-ai-status').textContent =
+          urls.length + ' photo(s) uploaded! Total: ' + uploadedImageUrls.length +
+          (skipped > 0 ? ' (' + skipped + ' skipped due to 8-photo limit)' : '');
+      } catch (err) {
+        document.getElementById('photo-ai-status').textContent = 'Upload failed: ' + err.message;
+      }
+    }
+
+    async function handleFileSelected(input) {
+      await uploadSelectedFileList(input.files);
+      input.value = '';
+    }
+
+    var cameraStream = null;
+    var cameraFacingMode = 'environment';
+
+    function stopCameraStream() {
+      if (cameraStream) {
+        cameraStream.getTracks().forEach(function (t) { t.stop(); });
+        cameraStream = null;
+      }
+      var video = document.getElementById('camera-video');
+      if (video) video.srcObject = null;
+    }
+
+    async function startCameraStream() {
+      var video = document.getElementById('camera-video');
+      var statusEl = document.getElementById('camera-modal-status');
+      if (statusEl) { statusEl.classList.add('hidden'); statusEl.textContent = ''; }
+      stopCameraStream();
+      try {
+        cameraStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: cameraFacingMode } },
+          audio: false
+        });
+        video.srcObject = cameraStream;
+      } catch (err) {
+        // Fallback to default camera if facingMode constraint failed
+        try {
+          cameraStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+          video.srcObject = cameraStream;
+        } catch (err2) {
+          closeCameraCapture();
+          document.getElementById('photo-ai-status').textContent = 'Camera unavailable (' + err2.message + '). Opening file/camera picker...';
+          document.getElementById('camera-file-input').click();
+        }
+      }
+    }
+
+    async function openCameraCapture() {
+      if (uploadedImageUrls.length >= MAX_PHOTOS) {
+        document.getElementById('photo-ai-status').textContent = 'Maximum ' + MAX_PHOTOS + ' photos reached.';
+        return;
+      }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        document.getElementById('camera-file-input').click();
+        return;
+      }
+      document.getElementById('camera-capture-modal').classList.remove('hidden');
+      await startCameraStream();
+    }
+
+    function closeCameraCapture() {
+      stopCameraStream();
+      var modal = document.getElementById('camera-capture-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    async function switchCameraFacing() {
+      cameraFacingMode = cameraFacingMode === 'environment' ? 'user' : 'environment';
+      await startCameraStream();
+    }
+
+    async function captureCameraSnapshot() {
+      var video = document.getElementById('camera-video');
+      var canvas = document.getElementById('camera-canvas');
+      if (!video || !video.videoWidth || !video.videoHeight) {
+        var statusEl = document.getElementById('camera-modal-status');
+        if (statusEl) {
+          statusEl.textContent = 'Camera is still warming up—please wait a moment.';
+          statusEl.classList.remove('hidden');
+        }
+        return;
+      }
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+      var ctx = canvas.getContext('2d');
+      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+      canvas.toBlob(async function (blob) {
+        if (!blob) return;
+        closeCameraCapture();
+        var file = new File([blob], 'camera-capture-' + Date.now() + '.jpg', { type: 'image/jpeg' });
+        await uploadSelectedFileList([file]);
+      }, 'image/jpeg', 0.92);
+    }
+
+    function handlePhotoDragOver(e) {
+      e.preventDefault();
+      document.getElementById('photo-drop-zone').classList.add('border-light-primary', 'bg-light-surface-container');
+    }
+
+    function handlePhotoDragLeave(e) {
+      e.preventDefault();
+      document.getElementById('photo-drop-zone').classList.remove('border-light-primary', 'bg-light-surface-container');
+    }
+
+    async function handlePhotoDrop(e) {
+      e.preventDefault();
+      handlePhotoDragLeave(e);
+      if (e.dataTransfer && e.dataTransfer.files) {
+        await uploadSelectedFileList(e.dataTransfer.files);
+      }
+    }
+
+    async function runAiFullListing() {
+      var btn = document.getElementById('ai-autofill-btn');
+      var label = document.getElementById('ai-autofill-label');
+      if (uploadedImageUrls.length === 0) {
+        document.getElementById('photo-ai-status').textContent = 'Please upload at least one photo first.';
+        btn.disabled = false;
+        label.textContent = 'Enhance with AI';
+        return;
+      }
+      btn.disabled = true;
+      label.textContent = 'Enhancing Photos & Listing...';
+      document.getElementById('photo-ai-status').textContent = 'AI is inspecting your photo to generate studio angles, lighting, and listing details...';
+      try {
+        var ctx = getCurrentFormContext();
+        var photoPromise = KalaSetu.aiEnhancePhotos(uploadedImageUrls[0], ctx).catch(function (err) {
+          return { generated_urls: [], warning: err.message };
+        });
+
+        // Fill title, category, price, stock & description as soon as vision LLM responds (~4-6s)
+        var res = await KalaSetu.aiGenerateListing('full_listing', ctx, fullListingVariant++);
+        applyFormUpdates(res);
+        document.getElementById('photo-ai-status').textContent =
+          'Listing details filled from photo! Finishing AI studio angle photos...';
+
+        var photoRes = await photoPromise;
+        var addedCount = 0;
+        if (photoRes && Array.isArray(photoRes.generated_urls) && photoRes.generated_urls.length > 0) {
+          var remaining = MAX_PHOTOS - uploadedImageUrls.length;
+          var toAdd = photoRes.generated_urls.slice(0, Math.max(0, remaining));
+          uploadedImageUrls = uploadedImageUrls.concat(toAdd);
+          addedCount = toAdd.length;
+          renderPhotoGallery();
+        }
+
+        if (addedCount > 0) {
+          document.getElementById('photo-ai-status').textContent =
+            'Added ' + addedCount + ' AI studio-lit angle photo(s) and auto-filled listing details!';
+          appendAiChat('ai', 'I generated ' + addedCount + ' studio-lit multi-angle photo(s) with clean gallery lighting and drafted your complete listing!');
+        } else {
+          document.getElementById('photo-ai-status').textContent =
+            res.photo_note || 'Listing auto-filled from your photo! Feel free to tweak or ask Studio AI.';
+          appendAiChat('ai', 'I generated a full listing from your uploaded photo(s). You can ask me to change any field or rewrite it anytime!');
+        }
+      } catch (err) {
+        document.getElementById('photo-ai-status').textContent = 'AI generation failed: ' + err.message;
+      } finally {
+        btn.disabled = false;
+        label.textContent = 'Enhance with AI';
+      }
+    }
+
+    function appendAiChat(from, text) {
+      var log = document.getElementById('ai-chat-log');
+      var wrap = document.createElement('div');
+      wrap.className = from === 'seller'
+        ? 'flex flex-col items-end gap-gutter-xs self-end max-w-md'
+        : 'flex flex-col items-start gap-gutter-xs max-w-md';
+      var label = document.createElement('span');
+      label.className = 'font-mono text-mono-sm text-light-on-surface-variant';
+      label.textContent = from === 'seller' ? 'You (Voice/Text)' : 'Studio AI';
+      var box = document.createElement('div');
+      box.className = from === 'seller'
+        ? 'rounded-lg rounded-tr-sm bg-light-primary p-gutter-md text-light-on-primary'
+        : 'rounded-lg rounded-tl-sm border border-light-outline-variant bg-light-surface-container-low p-gutter-md';
+      var p = document.createElement('p');
+      p.className = 'font-body text-body-md text-pretty';
+      p.textContent = text;
+      box.appendChild(p);
+      wrap.appendChild(label);
+      wrap.appendChild(box);
+      log.appendChild(wrap);
+      log.scrollTop = log.scrollHeight;
+      return wrap;
+    }
+
+    function setMicUI(listening) {
+      isRecording = listening;
+      var btn = document.getElementById('voice-mic-btn');
+      var icon = document.getElementById('voice-mic-icon');
+      if (listening) {
+        btn.classList.add('animate-pulse', 'ring-4', 'ring-light-primary-container');
+        icon.textContent = 'stop';
+      } else {
+        btn.classList.remove('animate-pulse', 'ring-4', 'ring-light-primary-container');
+        icon.textContent = 'mic';
+      }
+    }
+
+    function speakConfirmation(text, bcp47) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        var utter = new SpeechSynthesisUtterance(text);
+        utter.lang = bcp47 || 'en-IN';
+        window.speechSynthesis.speak(utter);
+      }
+    }
+
+    function applyFormUpdates(u) {
+      if (!u) return;
+      if (u.title) {
+        document.getElementById('artwork-name').value = u.title;
+      }
+      if (u.product_type) {
+        document.getElementById('artwork-product-type').value = u.product_type;
+      }
+      if (u.art_style) {
+        setArtStyleValue(u.art_style);
+      }
+      if (u.price) {
+        document.getElementById('artwork-price').value = u.price;
+      }
+      if (u.stock !== undefined && u.stock !== null && document.getElementById('artwork-stock')) {
+        document.getElementById('artwork-stock').value = u.stock;
+      }
+      if (u.description) {
+        document.getElementById('artwork-description').value = u.description;
+      }
+    }
+
+    async function processStudioPrompt(text, displayOriginal) {
+      var langSelect = document.getElementById('voice-lang');
+      var langCode = langSelect.value;
+      var bcp47 = langSelect.options[langSelect.selectedIndex].getAttribute('data-bcp') || 'en-IN';
+      var submitBtn = document.querySelector('#ai-talk-input')?.closest('form')?.querySelector('button[type="submit"]');
+      appendAiChat('seller', displayOriginal || text);
+      var pendingBubble = appendAiChat('ai', uploadedImageUrls.length > 0
+        ? 'Inspecting your photo & drafting listing details...'
+        : 'Drafting listing details...');
+      if (submitBtn) submitBtn.disabled = true;
+
+      try {
+        var res = await KalaSetu.aiStudioChat(text, getCurrentFormContext(), langCode);
+        if (pendingBubble && pendingBubble.parentNode) pendingBubble.parentNode.removeChild(pendingBubble);
+        applyFormUpdates(res.updates);
+        if (Array.isArray(res.generated_images) && res.generated_images.length > 0) {
+          var remaining = MAX_PHOTOS - uploadedImageUrls.length;
+          var toAdd = res.generated_images.slice(0, Math.max(0, remaining));
+          if (toAdd.length > 0) {
+            uploadedImageUrls = uploadedImageUrls.concat(toAdd);
+            renderPhotoGallery();
+            document.getElementById('photo-ai-status').textContent =
+              'Added ' + toAdd.length + ' AI-enhanced photo(s) from your Studio AI request!';
+          }
+        }
+        var replyText = res.reply || 'Updated your artwork listing.';
+        appendAiChat('ai', replyText);
+        speakConfirmation(replyText, bcp47);
+      } catch (err) {
+        if (pendingBubble && pendingBubble.parentNode) pendingBubble.parentNode.removeChild(pendingBubble);
+        appendAiChat('ai', 'Could not apply instruction: ' + err.message);
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
+    }
+
+    async function toggleVoiceInput() {
+      var langSelect = document.getElementById('voice-lang');
+      var langCode = langSelect.value;
+      var bcp47 = langSelect.options[langSelect.selectedIndex].getAttribute('data-bcp') || 'hi-IN';
+
+      if (isRecording) {
+        setMicUI(false);
+        if (speechRec) {
+          try { speechRec.stop(); } catch {}
+          speechRec = null;
+          return;
+        }
+        if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+          mediaRecorder.stop();
+        }
+        return;
+      }
+
+      // When Cloudflare AI is configured, record audio directly and send to Whisper + Vision LLM
+      if (aiStatusInfo.llm_configured && navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder) {
+        try {
+          var stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          audioChunks = [];
+          mediaRecorder = new MediaRecorder(stream);
+          mediaRecorder.ondataavailable = function (ev) {
+            if (ev.data && ev.data.size > 0) audioChunks.push(ev.data);
+          };
+          mediaRecorder.onstop = async function () {
+            stream.getTracks().forEach(function (t) { t.stop(); });
+            var blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || 'audio/webm' });
+            var pendingVoiceBubble = appendAiChat('ai', 'Listening to your voice & inspecting photo...');
+            try {
+              var b64 = await KalaSetu.blobToBase64(blob);
+              var res = await KalaSetu.aiVoice(b64, blob.type || 'audio/webm', langCode, getCurrentFormContext(), 'studio');
+              if (pendingVoiceBubble && pendingVoiceBubble.parentNode) pendingVoiceBubble.parentNode.removeChild(pendingVoiceBubble);
+              if (res.transcript) appendAiChat('seller', '[' + langCode.toUpperCase() + '] ' + res.transcript);
+              applyFormUpdates(res.updates);
+              if (Array.isArray(res.generated_images) && res.generated_images.length > 0) {
+                var remaining = MAX_PHOTOS - uploadedImageUrls.length;
+                var toAdd = res.generated_images.slice(0, Math.max(0, remaining));
+                if (toAdd.length > 0) {
+                  uploadedImageUrls = uploadedImageUrls.concat(toAdd);
+                  renderPhotoGallery();
+                  document.getElementById('photo-ai-status').textContent =
+                    'Added ' + toAdd.length + ' AI-enhanced photo(s) from your voice request!';
+                }
+              }
+              var replyText = res.reply || 'Updated your listing from voice.';
+              appendAiChat('ai', replyText);
+              speakConfirmation(replyText, bcp47);
+            } catch (err) {
+              if (pendingVoiceBubble && pendingVoiceBubble.parentNode) pendingVoiceBubble.parentNode.removeChild(pendingVoiceBubble);
+              appendAiChat('ai', 'Voice error: ' + err.message);
+            }
+          };
+          setMicUI(true);
+          mediaRecorder.start();
+          return;
+        } catch {}
+      }
+
+      // Browser Web Speech API fallback (works without API key in Chrome/Edge)
+      var SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        var input = document.getElementById('ai-talk-input');
+        input.value = 'Write a complete new listing from my uploaded photo.';
+        input.focus();
+        appendAiChat('ai', 'Mic unavailable here—loaded a sample prompt. Click Apply!');
+        return;
+      }
+
+      speechRec = new SpeechRecognition();
+      speechRec.lang = bcp47;
+      speechRec.interimResults = false;
+      speechRec.onresult = function (event) {
+        var spoken = event.results[0][0].transcript;
+        setMicUI(false);
+        speechRec = null;
+        processStudioPrompt(spoken, '[' + langCode.toUpperCase() + '] ' + spoken);
+      };
+      speechRec.onerror = function () { setMicUI(false); speechRec = null; };
+      speechRec.onend = function () { setMicUI(false); speechRec = null; };
+      setMicUI(true);
+      speechRec.start();
+    }
+
+    function applyAiInstruction(e) {
+      e.preventDefault();
+      var input = document.getElementById('ai-talk-input');
+      var text = input.value.trim();
+      if (!text) return;
+      input.value = '';
+      processStudioPrompt(text, text);
+    }
+
+    async function submitArtwork(status) {
+      var title = document.getElementById('artwork-name').value.trim();
+      var product_type = document.getElementById('artwork-product-type').value;
+      var art_style = getSelectedArtStyle();
+      var price = Number(document.getElementById('artwork-price').value);
+      var stockVal = document.getElementById('artwork-stock').value;
+      var stock = stockVal ? Math.max(1, parseInt(stockVal, 10)) : 1;
+      var description = document.getElementById('artwork-description').value.trim();
+
+      if (!title || !price) {
+        alert('Please enter at least a Product Name and Price.');
+        return;
+      }
+
+      try {
+        var payload = {
+          title: title,
+          product_type: product_type,
+          art_style: art_style,
+          price: price,
+          stock: stock,
+          description: description,
+          image_url: uploadedImageUrls[0] || '',
+          image_urls: uploadedImageUrls,
+          status: status
+        };
+        if (editArtworkId) {
+          await KalaSetu.updateArtwork(editArtworkId, payload);
+        } else {
+          await KalaSetu.createArtwork(payload);
+        }
+        var box = document.getElementById('publish-status');
+        box.querySelector('p').textContent = status === 'draft'
+          ? 'Draft saved! Redirecting to your Listings...'
+          : (editArtworkId ? 'Artwork changes saved! Redirecting to Listings...' : 'Artwork published to KalaSetu marketplace with 0% commission! Redirecting...');
+        box.classList.remove('hidden');
+        setTimeout(function() { window.location.href = '/seller-listings.html'; }, 900);
+      } catch (err) {
+        alert('Error: ' + err.message);
+      }
+    }
+
+    function saveAsDraft() {
+      submitArtwork('draft');
+    }
+
+    function handlePublish(e) {
+      e.preventDefault();
+      submitArtwork('active');
+    }
+  </script>
+</body></html>

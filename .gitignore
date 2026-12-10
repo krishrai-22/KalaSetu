@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Environment secrets
+.env
+
+# SQLite transient WAL/SHM journal files
+db/*.db-wal
+db/*.db-shm
+
+# Word lock / OS temporary files
+~$*
+*.tmp
+.DS_Store
+Thumbs.db

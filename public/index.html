@@ -1,0 +1,280 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KalaSetu — Are you a buyer or a seller?</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#6E091C',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#8E2430',
+        'light-on-primary-container': '#FFA4A6',
+        'light-secondary': '#456274',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C5E4F9',
+        'light-on-secondary-container': '#496679',
+        'light-tertiary': '#003E32',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#005747',
+        'light-on-tertiary-container': '#85CBB6',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FCF8F7',
+        'light-on-background': '#1C1B1B',
+        'light-surface': '#FCF8F7',
+        'light-surface-dim': '#DDD9D8',
+        'light-surface-bright': '#FCF8F7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F3F2',
+        'light-surface-container': '#F1EDEC',
+        'light-surface-container-high': '#EBE7E6',
+        'light-surface-container-highest': '#E5E2E1',
+        'light-on-surface': '#1C1B1B',
+        'light-surface-variant': '#FBDBDB',
+        'light-on-surface-variant': '#574142',
+        'light-outline': '#8A7171',
+        'light-outline-variant': '#DEBFBF',
+        'light-inverse-surface': '#313030',
+        'light-inverse-on-surface': '#F4F0EF',
+        'light-inverse-primary': '#FFB3B4',
+        'dark-primary': '#FFB3B4',
+        'dark-on-primary': '#670317',
+        'dark-primary-container': '#8E2430',
+        'dark-on-primary-container': '#FFA4A6',
+        'dark-secondary': '#ACCBE0',
+        'dark-on-secondary': '#153444',
+        'dark-secondary-container': '#2D4A5C',
+        'dark-on-secondary-container': '#9BB9CE',
+        'dark-tertiary': '#8ED4BF',
+        'dark-on-tertiary': '#00382D',
+        'dark-tertiary-container': '#005747',
+        'dark-on-tertiary-container': '#85CBB6',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#141313',
+        'dark-on-background': '#E5E2E1',
+        'dark-surface': '#141313',
+        'dark-surface-dim': '#141313',
+        'dark-surface-bright': '#3A3939',
+        'dark-surface-container-lowest': '#0E0E0E',
+        'dark-surface-container-low': '#1C1B1B',
+        'dark-surface-container': '#201F1F',
+        'dark-surface-container-high': '#2A2A29',
+        'dark-surface-container-highest': '#353434',
+        'dark-on-surface': '#E5E2E1',
+        'dark-surface-variant': '#574142',
+        'dark-on-surface-variant': '#DEBFBF',
+        'dark-outline': '#A58A8A',
+        'dark-outline-variant': '#574142',
+        'dark-inverse-surface': '#E5E2E1',
+        'dark-inverse-on-surface': '#313030',
+        'dark-inverse-primary': '#A73741',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-lift': '220ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-lift': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-lift': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Space+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary selection:text-light-on-primary">
+  <div class="min-h-screen flex flex-col justify-between bg-light-surface">
+
+    <!-- Minimal Top Header -->
+    <header class="w-full border-b border-light-outline-variant bg-light-surface">
+      <div class="mx-auto flex max-w-7xl items-center justify-between px-gutter-lg py-gutter-md lg:px-gutter-xl">
+        <a href="#top" class="inline-flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded-sm">
+          <img src="/images/kalasetu-logo.png" alt="KalaSetu" class="h-10 w-auto object-contain">
+        </a>
+
+      </div>
+    </header>
+
+    <!-- Main Asymmetric Hero + Dual Role Selector -->
+    <main class="mx-auto flex w-full max-w-7xl flex-1 items-start px-gutter-lg py-gutter-lg lg:px-gutter-xl lg:py-gutter-xl">
+      <div class="grid w-full grid-cols-1 items-center gap-gutter-xl lg:grid-cols-12 lg:gap-section">
+
+        <!-- Left Column: Editorial Intro & Question -->
+        <section class="flex flex-col gap-gutter-lg lg:col-span-5">
+          <div class="inline-flex w-fit items-center gap-gutter-sm rounded-full bg-light-surface-container-low px-gutter-md py-1.5 border border-light-outline-variant">
+            <span class="material-symbols-outlined text-label-lg text-light-primary" aria-hidden="true" data-original-icon="bridge">circle</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Artisan Craft &amp; Fine Art Marketplace</span>
+          </div>
+
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance">Are you a buyer or a seller?</h1>
+
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">KalaSetu bridges independent Indian artisans with discerning collectors. Choose your role to step into the marketplace.</p>
+
+          <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+            <div class="flex items-center gap-gutter-sm text-light-on-surface-variant">
+              <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">verified</span>
+              <span class="font-body text-body-md" data-design-text-token="body-md">Provenance-verified studios across regional craft clusters</span>
+            </div>
+            
+          </div>
+
+          <!-- Inline Role Selection Confirmation (appears on interaction) -->
+          <div id="role-feedback" class="hidden rounded-md border border-light-outline-variant bg-light-surface-container-low p-gutter-md">
+            <div class="flex items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span id="role-feedback-title" class="font-label text-label-lg text-light-primary" data-design-text-token="label-lg"></span>
+                <p id="role-feedback-body" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md"></p>
+              </div>
+              <button type="button" aria-label="Dismiss message" onclick="document.getElementById(&#39;role-feedback&#39;).classList.add(&#39;hidden&#39;)" class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-light-on-surface-variant hover:bg-light-surface-container">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">close</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right Column: Two Equal-Height Interactive Role Cards -->
+        <section aria-label="Choose your role" class="grid grid-cols-1 items-stretch gap-gutter-lg sm:grid-cols-2 lg:col-span-7">
+
+          <!-- Buyer Card -->
+          <a href="/marketplace.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex h-full flex-col justify-between rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg shadow-sm transition-all duration-card-lift ease-card-lift hover:-translate-y-1 hover:border-light-primary hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="overflow-hidden rounded-md bg-light-surface-container-low">
+                <img src="/images/products/black-clay-surahi.jpg" alt="Curated Indian pottery, handwoven textile, and hammered brass bowl on a gallery plinth" class="h-52 w-full object-contain transition-transform duration-surface-enter ease-surface-enter group-hover:scale-105">
+              </div>
+              <header class="flex flex-col gap-gutter-xs">
+                <span class="font-mono text-mono-sm uppercase tracking-wider text-light-primary" data-design-text-token="mono-sm">For Collectors</span>
+                <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">I am a Buyer</h2>
+              </header>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Browse one-of-a-kind paintings, handloom textiles, and studio ceramics directly from makers.
+              </p>
+            </div>
+
+            <div class="mt-gutter-lg pt-gutter-md border-t border-light-outline-variant">
+              <span data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex w-full items-center justify-between rounded-full bg-light-primary px-gutter-lg py-3 text-light-on-primary transition-colors duration-state-change ease-state-change group-hover:bg-light-primary-container">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Explore as a Buyer</span>
+                <span class="material-symbols-outlined text-body-lg transition-transform duration-state-change group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
+              </span>
+            </div>
+          </a>
+
+          <!-- Seller Card -->
+          <a href="/seller-landing.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex h-full flex-col justify-between rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg shadow-sm transition-all duration-card-lift ease-card-lift hover:-translate-y-1 hover:border-light-secondary hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-secondary">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="overflow-hidden rounded-md bg-light-surface-container-low">
+                <img src="/images/artisans/meera-devi.jpg" alt="Artisan painting intricate details on handcrafted terracotta work in a sunlit studio" class="h-52 w-full object-contain transition-transform duration-surface-enter ease-surface-enter group-hover:scale-105">
+              </div>
+              <header class="flex flex-col gap-gutter-xs">
+                <span class="font-mono text-mono-sm uppercase tracking-wider text-light-secondary" data-design-text-token="mono-sm">For Artisans &amp; Studios</span>
+                <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">I am a Seller</h2>
+              </header>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Open your digital studio, share your craft heritage, and sell directly to global collectors.
+              </p>
+            </div>
+
+            <div class="mt-gutter-lg pt-gutter-md border-t border-light-outline-variant">
+              <span data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex w-full items-center justify-between rounded-full bg-light-secondary px-gutter-lg py-3 text-light-on-secondary transition-opacity duration-state-change ease-state-change group-hover:opacity-90">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Join as a Seller</span>
+                <span class="material-symbols-outlined text-body-lg transition-transform duration-state-change group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
+              </span>
+            </div>
+          </a>
+
+        </section>
+      </div>
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="w-full border-t border-light-outline-variant bg-light-surface">
+      <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-gutter-sm px-gutter-lg py-gutter-md sm:flex-row lg:px-gutter-xl">
+        <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">KalaSetu · Connecting Makers &amp; Collectors</span>
+        
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    function showRoleFeedback(role) {
+      var banner = document.getElementById('role-feedback');
+      var title = document.getElementById('role-feedback-title');
+      var body = document.getElementById('role-feedback-body');
+      if (!banner || !title || !body) return;
+
+      if (role === 'buyer') {
+        title.textContent = 'Buyer path selected';
+        body.textContent = 'Opening the curated KalaSetu gallery for collectors and custom commissions.';
+      } else if (role === 'seller') {
+        title.textContent = 'Seller path selected';
+        body.textContent = 'Opening artisan studio onboarding so you can list works and set your terms.';
+      } else {
+        title.textContent = 'Sign in to KalaSetu';
+        body.textContent = 'Returning buyers and verified artisan studios can sign in with email or phone.';
+      }
+      banner.classList.remove('hidden');
+    }
+  </script>
+
+
+<script src="/js/api.js"></script>
+</body></html>

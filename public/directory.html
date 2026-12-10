@@ -1,0 +1,788 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KalaSetu — Page Flow &amp; Directory</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#6E091C',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#8E2430',
+        'light-on-primary-container': '#FFA4A6',
+        'light-secondary': '#456274',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C5E4F9',
+        'light-on-secondary-container': '#496679',
+        'light-tertiary': '#003E32',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#005747',
+        'light-on-tertiary-container': '#85CBB6',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FCF8F7',
+        'light-on-background': '#1C1B1B',
+        'light-surface': '#FCF8F7',
+        'light-surface-dim': '#DDD9D8',
+        'light-surface-bright': '#FCF8F7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F3F2',
+        'light-surface-container': '#F1EDEC',
+        'light-surface-container-high': '#EBE7E6',
+        'light-surface-container-highest': '#E5E2E1',
+        'light-on-surface': '#1C1B1B',
+        'light-surface-variant': '#FBDBDB',
+        'light-on-surface-variant': '#574142',
+        'light-outline': '#8A7171',
+        'light-outline-variant': '#DEBFBF',
+        'light-inverse-surface': '#313030',
+        'light-inverse-on-surface': '#F4F0EF',
+        'light-inverse-primary': '#FFB3B4',
+        'dark-primary': '#FFB3B4',
+        'dark-on-primary': '#670317',
+        'dark-primary-container': '#8E2430',
+        'dark-on-primary-container': '#FFA4A6',
+        'dark-secondary': '#ACCBE0',
+        'dark-on-secondary': '#153444',
+        'dark-secondary-container': '#2D4A5C',
+        'dark-on-secondary-container': '#9BB9CE',
+        'dark-tertiary': '#8ED4BF',
+        'dark-on-tertiary': '#00382D',
+        'dark-tertiary-container': '#005747',
+        'dark-on-tertiary-container': '#85CBB6',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#141313',
+        'dark-on-background': '#E5E2E1',
+        'dark-surface': '#141313',
+        'dark-surface-dim': '#141313',
+        'dark-surface-bright': '#3A3939',
+        'dark-surface-container-lowest': '#0E0E0E',
+        'dark-surface-container-low': '#1C1B1B',
+        'dark-surface-container': '#201F1F',
+        'dark-surface-container-high': '#2A2A29',
+        'dark-surface-container-highest': '#353434',
+        'dark-on-surface': '#E5E2E1',
+        'dark-surface-variant': '#574142',
+        'dark-on-surface-variant': '#DEBFBF',
+        'dark-outline': '#A58A8A',
+        'dark-outline-variant': '#574142',
+        'dark-inverse-surface': '#E5E2E1',
+        'dark-inverse-on-surface': '#313030',
+        'dark-inverse-primary': '#A73741',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-lift': '220ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-lift': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-lift': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Space+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary selection:text-light-on-primary">
+  <div class="min-h-[1024px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Header -->
+    <header class="sticky top-0 z-30 w-full border-b border-light-outline-variant bg-light-surface">
+      <div class="mx-auto flex max-w-7xl items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md lg:px-gutter-xl">
+        <a href="/index.html" class="inline-flex items-center gap-gutter-sm rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+          <img src="/images/kalasetu-logo.png" alt="KalaSetu" class="h-10 w-auto object-contain">
+          <span class="rounded-full border border-light-outline-variant bg-light-surface-container-low px-2.5 py-0.5 font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">Page Directory</span>
+        </a>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="/marketplace.html" class="inline-flex items-center gap-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-2 font-label text-label-sm text-light-on-surface transition-colors duration-state-change hover:bg-light-surface-container-low">
+            <span data-design-text-token="label-sm">Buyer Home</span>
+          </a>
+          <a href="/seller-landing.html" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-primary px-gutter-md py-2 font-label text-label-sm text-light-on-primary transition-colors duration-state-change hover:bg-light-primary-container">
+            <span data-design-text-token="label-sm">Seller Studio</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-gutter-xl px-gutter-lg py-gutter-xl lg:px-gutter-xl">
+
+      <!-- Intro & Summary Metrics -->
+      <section class="flex flex-col gap-gutter-lg border-b border-light-outline-variant pb-gutter-xl lg:flex-row lg:items-end lg:justify-between">
+        <div class="flex max-w-2xl flex-col gap-gutter-sm">
+          <span class="font-mono text-mono-sm uppercase tracking-wider text-light-primary" data-design-text-token="mono-sm">Application Map · Ordered by Opening Sequence</span>
+          <h1 class="font-display text-display-lg-mobile lg:text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">Every KalaSetu page, in the order users open them.</h1>
+          <p class="font-body text-body-lg text-light-on-surface-variant text-pretty" data-design-text-token="body-lg">
+            Follow the complete end-to-end journey from the initial Role Gate through the Buyer Marketplace and Seller Studio—including what each screen does and where it leads next.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md">
+          <div class="flex flex-col gap-gutter-xs px-gutter-sm">
+            <span class="font-headline text-headline-md text-light-primary tabular-nums" data-design-text-token="headline-md">19</span>
+            <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Core Pages</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs border-l border-light-outline-variant px-gutter-sm">
+            <span class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">38</span>
+            <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Desktop + Mobile</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs border-l border-light-outline-variant px-gutter-sm">
+            <span class="font-headline text-headline-md text-light-secondary tabular-nums" data-design-text-token="headline-md">2</span>
+            <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">User Journeys</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Filter & Search Controls -->
+      <section aria-label="Filter pages" class="flex flex-col gap-gutter-md sm:flex-row sm:items-center sm:justify-between">
+        <div class="flex flex-wrap items-center gap-gutter-xs" role="tablist" aria-label="Journey filter">
+          <button type="button" data-filter="all" onclick="filterPages(&#39;all&#39;)" class="filter-btn rounded-full bg-light-primary px-gutter-md py-2 font-label text-label-sm text-light-on-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">All Pages (19)</span>
+          </button>
+          <button type="button" data-filter="entry" onclick="filterPages(&#39;entry&#39;)" class="filter-btn rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-2 font-label text-label-sm text-light-on-surface transition-colors duration-state-change hover:bg-light-surface-container-low">
+            <span data-design-text-token="label-sm">Entry (1)</span>
+          </button>
+          <button type="button" data-filter="buyer" onclick="filterPages(&#39;buyer&#39;)" class="filter-btn rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-2 font-label text-label-sm text-light-on-surface transition-colors duration-state-change hover:bg-light-surface-container-low">
+            <span data-design-text-token="label-sm">Buyer Flow (8)</span>
+          </button>
+          <button type="button" data-filter="seller" onclick="filterPages(&#39;seller&#39;)" class="filter-btn rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-2 font-label text-label-sm text-light-on-surface transition-colors duration-state-change hover:bg-light-surface-container-low">
+            <span data-design-text-token="label-sm">Seller Flow (10)</span>
+          </button>
+        </div>
+
+        <label class="relative w-full sm:w-72">
+          <span class="sr-only">Search pages</span>
+          <span class="material-symbols-outlined pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-body-lg text-light-on-surface-variant" aria-hidden="true">search</span>
+          <input id="page-search" type="search" placeholder="Search page or purpose..." oninput="searchPages(this.value)" class="w-full rounded-full border border-light-outline-variant bg-light-surface-container-lowest py-2 pl-10 pr-gutter-md font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:outline-none focus:ring-1 focus:ring-light-primary">
+        </label>
+      </section>
+
+      <!-- Ordered Page Directory List -->
+      <section aria-label="Ordered list of pages" id="pages-list" class="flex flex-col gap-gutter-md">
+
+        <!-- 01 -->
+        <article data-flow="entry" class="page-item grid grid-cols-1 items-center gap-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg shadow-sm lg:grid-cols-12">
+          <div class="flex items-center gap-gutter-md lg:col-span-4">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-light-surface-container-low font-mono text-mono-sm text-light-primary tabular-nums" data-design-text-token="mono-sm">01</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="w-fit rounded-full bg-light-surface-container-low px-2.5 py-0.5 font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Entry Gate</span>
+              <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Buyer or Seller Gate</h2>
+            </div>
+          </div>
+          <div class="flex flex-col gap-gutter-xs lg:col-span-5">
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              First screen visitors see. Introduces KalaSetu and routes users to either the Collector (Buyer) marketplace or the Artisan (Seller) onboarding path.
+            </p>
+            <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Opens next: Buyer Marketplace (#02) or Seller Landing (#10)</span>
+          </div>
+          <div class="flex flex-wrap items-center justify-start gap-gutter-sm lg:col-span-3 lg:justify-end">
+            <a href="/index.html" class="inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface px-3 py-1.5 font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">desktop_windows</span>
+              <span data-design-text-token="label-sm">Desktop</span>
+            </a>
+            <a href="/index.html" class="inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface px-3 py-1.5 font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">smartphone</span>
+              <span data-design-text-token="label-sm">Mobile</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- 02 -->
+        <article data-flow="buyer" class="page-item grid grid-cols-1 items-center gap-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg shadow-sm lg:grid-cols-12">
+          <div class="flex items-center gap-gutter-md lg:col-span-4">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-light-surface-variant font-mono text-mono-sm text-light-primary tabular-nums" data-design-text-token="mono-sm">02</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="w-fit rounded-full bg-light-surface-variant px-2.5 py-0.5 font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">Buyer Flow</span>
+              <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Buyer Marketplace</h2>
+            </div>
+          </div>
+          <div class="flex flex-col gap-gutter-xs lg:col-span-5">
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Main discovery storefront for collectors. Browse curated artworks, search by craft or artisan, filter by style, and jump to Wishlist, Cart, or Orders.
+            </p>
+            <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Opens next: Artwork Detail (#03), Wishlist (#04), or Cart (#05)</span>
+          </div>
+          <div class="flex flex-wrap items-center justify-start gap-gutter-sm lg:col-span-3 lg:justify-end">
+            <a href="/marketplace.html" class="inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface px-3 py-1.5 font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">desktop_windows</span>
+              <span data-design-text-token="label-sm">Desktop</span>
+            </a>
+            <a href="../buyer-home-mobile/BuyerHomeMobile.html" class="inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface px-3 py-1.5 font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">smartphone</span>
+              <span data-design-text-token="label-sm">Mobile</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- 03 -->
+        <article data-flow="buyer" class="page-item grid grid-cols-1 items-center gap-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg shadow-sm lg:grid-cols-12">
+          <div class="flex items-center gap-gutter-md lg:col-span-4">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-light-surface-variant font-mono text-mono-sm text-light-primary tabular-nums" data-design-text-token="mono-sm">03</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="w-fit rounded-full bg-light-surface-variant px-2.5 py-0.5 font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">Buyer Flow</span>
+              <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Artwork Detail</h2>
+            </div>
+          </div>
+          <div class="flex flex-col gap-gutter-xs lg:col-span-5">
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Full inspection view for a selected artwork showing gallery images, provenance, craft cluster, dimensions, artisan profile, and Add to Cart / Wishlist actions.
+            </p>
+            <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Opens next: Wishlist (#04) or Cart (#05)</span>
+          </div>
+          <div class="flex flex-wrap items-center justify-start gap-gutter-sm lg:col-span-3 lg:justify-end">
+            <a href="/artwork.html" class="inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface px-3 py-1.5 font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">desktop_windows</span>
+              <span data-design-text-token="label-sm">Desktop</span>
+            </a>
+            <a href="../artwork-detail-mobile/ArtworkDetailMobile.html" class="inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface px-3 py-1.5 font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">smartphone</span>
+              <span data-design-text-token="label-sm">Mobile</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- 04 -->
+        <article data-flow="buyer" class="page-item grid grid-cols-1 items-center gap-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg shadow-sm lg:grid-cols-12">
+          <div class="flex items-center gap-gutter-md lg:col-span-4">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-light-surface-variant font-mono text-mono-sm text-light-primary tabular-nums" data-design-text-token="mono-sm">04</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="w-fit rounded-full bg-light-surface-variant px-2.5 py-0.5 font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">Buyer Flow</span>
+              <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Wishlist</h2>
+            </div>
+          </div>
+          <div class="flex flex-col gap-gutter-xs lg:col-span-5">
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Curated shortlist of saved pieces. Buyers compare favorites, remove items, or move an artwork directly into their shopping Cart.
+            </p>
+            <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Opens next: Cart (#05) or Artwork Detail (#03)</span>
+          </div>
+          <div class="flex flex-wrap items-center justify-start gap-gutter-sm lg:col-span-3 lg:justify-end">
+            <a href="/wishlist.html" class="inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface px-3 py-1.5 font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">desktop_windows</span>
+              <span data-design-text-token="label-sm">Desktop</span>
+            </a>
+            <a href="../buyer-wishlist-mobile/BuyerWishlistMobile.html" class="inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface px-3 py-1.5 font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">smartphone</span>
+              <span data-design-text-token="label-sm">Mobile</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- 05 -->
+        <article data-flow="buyer" class="page-item grid grid-cols-1 items-center gap-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg shadow-sm lg:grid-cols-12">
+          <div class="flex items-center gap-gutter-md lg:col-span-4">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-light-surface-variant font-mono text-mono-sm text-light-primary tabular-nums" data-design-text-token="mono-sm">05</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="w-fit rounded-full bg-light-surface-variant px-2.5 py-0.5 font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">Buyer Flow</span>
+              <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Cart</h2>
+            </div>
+          </div>
+          <div class="flex flex-col gap-gutter-xs lg:col-span-5">
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Order review bag with quantity controls, insured shipping summary, and auth gate: if the buyer is not signed in, it routes them to Sign In first.
+            </p>
+            <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Opens next: Buyer Sign In (#06) if logged out, or Checkout (#07)</span>
+          </div>
+          <div class="flex flex-wrap items-center justify-start gap-gutter-sm lg:col-span-3 lg:justify-end">
+            <a href="/cart.html" class="inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface px-3 py-1.5 font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">desktop_windows</span>
+              <span data-design-text-token="label-sm">Desktop</span>
+            </a>
+            <a href="../buyer-cart-mobile/BuyerCartMobile.html" class="inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface px-3 py-1.5 font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">smartphone</span>
+              <span data-design-text-token="label-sm">Mobile</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- 06 -->
+        <article data-flow="buyer" class="page-item grid grid-cols-1 items-center gap-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg shadow-sm lg:grid-cols-12">
+          <div class="flex items-center gap-gutter-md lg:col-span-4">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-light-surface-variant font-mono text-mono-sm text-light-primary tabular-nums" data-design-text-token="mono-sm">06</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="w-fit rounded-full bg-light-surface-variant px-2.5 py-0.5 font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">Buyer Flow</span>
+              <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Buyer Sign In / Sign Out</h2>
+            </div>
+          </div>
+          <div class="flex flex-col gap-gutter-xs lg:col-span-5">
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Collector authentication screen for signing in, creating a buyer account, or signing out of an active session before continuing to checkout.
+            </p>
+            <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Opens next: Returns to Cart (#05) or Checkout (#07)</span>
+          </div>
+          <div class="flex flex-wrap items-center justify-start gap-gutter-sm lg:col-span-3 lg:justify-end">
+            <a href="/buyer-login.html" class="inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface px-3 py-1.5 font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">desktop_windows</span>
+              <span data-design-text-token="label-sm">Desktop</span>
+            </a>
+            <a href="../buyer-auth-mobile/BuyerAuthMobile.html" class="inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface px-3 py-1.5 font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">smartphone</span>
+              <span data-design-text-token="label-sm">Mobile</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- 07 -->
+        <article data-flow="buyer" class="page-item grid grid-cols-1 items-center gap-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg shadow-sm lg:grid-cols-12">
+          <div class="flex items-center gap-gutter-md lg:col-span-4">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-light-surface-variant font-mono text-mono-sm text-light-primary tabular-nums" data-design-text-token="mono-sm">07</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="w-fit rounded-full bg-light-surface-variant px-2.5 py-0.5 font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">Buyer Flow</span>
+              <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Checkout &amp; Payment</h2>
+            </div>
+          </div>
+          <div class="flex flex-col gap-gutter-xs lg:col-span-5">
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Collects delivery address, verifies insured shipping, lets buyers pay via UPI, Card, or NetBanking, and confirms the order.
+            </p>
+            <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Opens next: Your Orders (#08) or Order Details (#09)</span>
+          </div>
+          <div class="flex flex-wrap items-center justify-start gap-gutter-sm lg:col-span-3 lg:justify-end">
+            <a href="/checkout.html" class="inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface px-3 py-1.5 font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">desktop_windows</span>
+              <span data-design-text-token="label-sm">Desktop</span>
+            </a>
+            <a href="../buyer-checkout-mobile/BuyerCheckoutMobile.html" class="inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface px-3 py-1.5 font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">smartphone</span>
+              <span data-design-text-token="label-sm">Mobile</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- 08 -->
+        <article data-flow="buyer" class="page-item grid grid-cols-1 items-center gap-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg shadow-sm lg:grid-cols-12">
+          <div class="flex items-center gap-gutter-md lg:col-span-4">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-light-surface-variant font-mono text-mono-sm text-light-primary tabular-nums" data-design-text-token="mono-sm">08</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="w-fit rounded-full bg-light-surface-variant px-2.5 py-0.5 font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">Buyer Flow</span>
+              <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Your Orders</h2>
+            </div>
+          </div>
+          <div class="flex flex-col gap-gutter-xs lg:col-span-5">
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Order history hub showing all active and completed purchases, order numbers, delivery status badges, and quick access to each order.
+            </p>
+            <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Opens next: Order Details (#09)</span>
+          </div>
+          <div class="flex flex-wrap items-center justify-start gap-gutter-sm lg:col-span-3 lg:justify-end">
+            <a href="/orders.html" class="inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface px-3 py-1.5 font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">desktop_windows</span>
+              <span data-design-text-token="label-sm">Desktop</span>
+            </a>
+            <a href="../buyer-orders-mobile/BuyerOrdersMobile.html" class="inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface px-3 py-1.5 font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">smartphone</span>
+              <span data-design-text-token="label-sm">Mobile</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- 09 -->
+        <article data-flow="buyer" class="page-item grid grid-cols-1 items-center gap-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg shadow-sm lg:grid-cols-12">
+          <div class="flex items-center gap-gutter-md lg:col-span-4">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-light-surface-variant font-mono text-mono-sm text-light-primary tabular-nums" data-design-text-token="mono-sm">09</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="w-fit rounded-full bg-light-surface-variant px-2.5 py-0.5 font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">Buyer Flow</span>
+              <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Order Details</h2>
+            </div>
+          </div>
+          <div class="flex flex-col gap-gutter-xs lg:col-span-5">
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Post-purchase tracking view with a step-by-step order timeline, delivery partner tracking link, itemized order breakdown, and downloadable invoice.
+            </p>
+            <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">End of Buyer Journey · Returns to Buyer Marketplace (#02)</span>
+          </div>
+          <div class="flex flex-wrap items-center justify-start gap-gutter-sm lg:col-span-3 lg:justify-end">
+            <a href="/order-detail.html" class="inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface px-3 py-1.5 font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">desktop_windows</span>
+              <span data-design-text-token="label-sm">Desktop</span>
+            </a>
+            <a href="../buyer-order-detail-mobile/BuyerOrderDetailMobile.html" class="inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface px-3 py-1.5 font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">smartphone</span>
+              <span data-design-text-token="label-sm">Mobile</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- 10 -->
+        <article data-flow="seller" class="page-item grid grid-cols-1 items-center gap-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg shadow-sm lg:grid-cols-12">
+          <div class="flex items-center gap-gutter-md lg:col-span-4">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-light-secondary-container font-mono text-mono-sm text-light-secondary tabular-nums" data-design-text-token="mono-sm">10</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="w-fit rounded-full bg-light-secondary-container px-2.5 py-0.5 font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">Seller Flow</span>
+              <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Seller Landing</h2>
+            </div>
+          </div>
+          <div class="flex flex-col gap-gutter-xs lg:col-span-5">
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Artisan onboarding page explaining KalaSetu&#39;s 0% commission promise, featured artisan success stories, pickup/payout services, and seller FAQ.
+            </p>
+            <span class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">Opens next: Seller Login (#11) or Seller Register (#12)</span>
+          </div>
+          <div class="flex flex-wrap items-center justify-start gap-gutter-sm lg:col-span-3 lg:justify-end">
+            <a href="/seller-landing.html" class="inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface px-3 py-1.5 font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">desktop_windows</span>
+              <span data-design-text-token="label-sm">Desktop</span>
+            </a>
+            <a href="../seller-landing-mobile/SellerLandingMobile.html" class="inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface px-3 py-1.5 font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">smartphone</span>
+              <span data-design-text-token="label-sm">Mobile</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- 11 -->
+        <article data-flow="seller" class="page-item grid grid-cols-1 items-center gap-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg shadow-sm lg:grid-cols-12">
+          <div class="flex items-center gap-gutter-md lg:col-span-4">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-light-secondary-container font-mono text-mono-sm text-light-secondary tabular-nums" data-design-text-token="mono-sm">11</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="w-fit rounded-full bg-light-secondary-container px-2.5 py-0.5 font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">Seller Flow</span>
+              <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Seller Login</h2>
+            </div>
+          </div>
+          <div class="flex flex-col gap-gutter-xs lg:col-span-5">
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Sign-in portal for returning artisans and craft studios using their registered phone number or studio email.
+            </p>
+            <span class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">Opens next: Seller Dashboard (#13) or Seller Register (#12)</span>
+          </div>
+          <div class="flex flex-wrap items-center justify-start gap-gutter-sm lg:col-span-3 lg:justify-end">
+            <a href="/seller-login.html" class="inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface px-3 py-1.5 font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">desktop_windows</span>
+              <span data-design-text-token="label-sm">Desktop</span>
+            </a>
+            <a href="../seller-login-mobile/SellerLoginMobile.html" class="inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface px-3 py-1.5 font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">smartphone</span>
+              <span data-design-text-token="label-sm">Mobile</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- 12 -->
+        <article data-flow="seller" class="page-item grid grid-cols-1 items-center gap-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg shadow-sm lg:grid-cols-12">
+          <div class="flex items-center gap-gutter-md lg:col-span-4">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-light-secondary-container font-mono text-mono-sm text-light-secondary tabular-nums" data-design-text-token="mono-sm">12</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="w-fit rounded-full bg-light-secondary-container px-2.5 py-0.5 font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">Seller Flow</span>
+              <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Seller Register</h2>
+            </div>
+          </div>
+          <div class="flex flex-col gap-gutter-xs lg:col-span-5">
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              New studio onboarding form to capture artisan name, craft cluster, studio bio, verification ID, and bank account for 48-hour payouts.
+            </p>
+            <span class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">Opens next: Seller Dashboard (#13)</span>
+          </div>
+          <div class="flex flex-wrap items-center justify-start gap-gutter-sm lg:col-span-3 lg:justify-end">
+            <a href="/seller-register.html" class="inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface px-3 py-1.5 font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">desktop_windows</span>
+              <span data-design-text-token="label-sm">Desktop</span>
+            </a>
+            <a href="../seller-register-mobile/SellerRegisterMobile.html" class="inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface px-3 py-1.5 font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">smartphone</span>
+              <span data-design-text-token="label-sm">Mobile</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- 13 -->
+        <article data-flow="seller" class="page-item grid grid-cols-1 items-center gap-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg shadow-sm lg:grid-cols-12">
+          <div class="flex items-center gap-gutter-md lg:col-span-4">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-light-secondary-container font-mono text-mono-sm text-light-secondary tabular-nums" data-design-text-token="mono-sm">13</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="w-fit rounded-full bg-light-secondary-container px-2.5 py-0.5 font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">Seller Flow</span>
+              <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Seller Dashboard</h2>
+            </div>
+          </div>
+          <div class="flex flex-col gap-gutter-xs lg:col-span-5">
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Studio command center showing total earnings (0% commission), pending orders, active listings, recent activity, and navigation to all studio tools.
+            </p>
+            <span class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">Opens next: Listings (#14), Add Artwork (#15), Requests (#16), Orders (#17)</span>
+          </div>
+          <div class="flex flex-wrap items-center justify-start gap-gutter-sm lg:col-span-3 lg:justify-end">
+            <a href="/seller-dashboard.html" class="inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface px-3 py-1.5 font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">desktop_windows</span>
+              <span data-design-text-token="label-sm">Desktop</span>
+            </a>
+            <a href="../seller-dashboard-mobile/SellerDashboardMobile.html" class="inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface px-3 py-1.5 font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">smartphone</span>
+              <span data-design-text-token="label-sm">Mobile</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- 14 -->
+        <article data-flow="seller" class="page-item grid grid-cols-1 items-center gap-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg shadow-sm lg:grid-cols-12">
+          <div class="flex items-center gap-gutter-md lg:col-span-4">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-light-secondary-container font-mono text-mono-sm text-light-secondary tabular-nums" data-design-text-token="mono-sm">14</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="w-fit rounded-full bg-light-secondary-container px-2.5 py-0.5 font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">Seller Flow</span>
+              <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Seller Listings</h2>
+            </div>
+          </div>
+          <div class="flex flex-col gap-gutter-xs lg:col-span-5">
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Catalog manager for all live, draft, and sold artworks. Artisans can edit pricing, update stock, or launch the Add New Artwork flow.
+            </p>
+            <span class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">Opens next: Add New Artwork (#15)</span>
+          </div>
+          <div class="flex flex-wrap items-center justify-start gap-gutter-sm lg:col-span-3 lg:justify-end">
+            <a href="/seller-listings.html" class="inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface px-3 py-1.5 font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">desktop_windows</span>
+              <span data-design-text-token="label-sm">Desktop</span>
+            </a>
+            <a href="../seller-listings-mobile/SellerListingsMobile.html" class="inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface px-3 py-1.5 font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">smartphone</span>
+              <span data-design-text-token="label-sm">Mobile</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- 15 -->
+        <article data-flow="seller" class="page-item grid grid-cols-1 items-center gap-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg shadow-sm lg:grid-cols-12">
+          <div class="flex items-center gap-gutter-md lg:col-span-4">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-light-secondary-container font-mono text-mono-sm text-light-secondary tabular-nums" data-design-text-token="mono-sm">15</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="w-fit rounded-full bg-light-secondary-container px-2.5 py-0.5 font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">Seller Flow</span>
+              <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Add New Artwork</h2>
+            </div>
+          </div>
+          <div class="flex flex-col gap-gutter-xs lg:col-span-5">
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Listing creation form with AI-assisted categorization that automatically detects Product Type and Art Style from uploaded photos and notes.
+            </p>
+            <span class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">Opens next: Publishes back to Seller Listings (#14)</span>
+          </div>
+          <div class="flex flex-wrap items-center justify-start gap-gutter-sm lg:col-span-3 lg:justify-end">
+            <a href="/seller-add-artwork.html" class="inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface px-3 py-1.5 font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">desktop_windows</span>
+              <span data-design-text-token="label-sm">Desktop</span>
+            </a>
+            <a href="../seller-add-artwork-mobile/SellerAddArtworkMobile.html" class="inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface px-3 py-1.5 font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">smartphone</span>
+              <span data-design-text-token="label-sm">Mobile</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- 16 -->
+        <article data-flow="seller" class="page-item grid grid-cols-1 items-center gap-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg shadow-sm lg:grid-cols-12">
+          <div class="flex items-center gap-gutter-md lg:col-span-4">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-light-secondary-container font-mono text-mono-sm text-light-secondary tabular-nums" data-design-text-token="mono-sm">16</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="w-fit rounded-full bg-light-secondary-container px-2.5 py-0.5 font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">Seller Flow</span>
+              <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Seller Requests</h2>
+            </div>
+          </div>
+          <div class="flex flex-col gap-gutter-xs lg:col-span-5">
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Bespoke commission inbox where artisans review custom size, motif, or color requests from collectors, send quotes, and accept or decline work.
+            </p>
+            <span class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">Accepted requests convert into Seller Orders (#17)</span>
+          </div>
+          <div class="flex flex-wrap items-center justify-start gap-gutter-sm lg:col-span-3 lg:justify-end">
+            <a href="/seller-requests.html" class="inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface px-3 py-1.5 font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">desktop_windows</span>
+              <span data-design-text-token="label-sm">Desktop</span>
+            </a>
+            <a href="../seller-requests-mobile/SellerRequestsMobile.html" class="inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface px-3 py-1.5 font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">smartphone</span>
+              <span data-design-text-token="label-sm">Mobile</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- 17 -->
+        <article data-flow="seller" class="page-item grid grid-cols-1 items-center gap-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg shadow-sm lg:grid-cols-12">
+          <div class="flex items-center gap-gutter-md lg:col-span-4">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-light-secondary-container font-mono text-mono-sm text-light-secondary tabular-nums" data-design-text-token="mono-sm">17</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="w-fit rounded-full bg-light-secondary-container px-2.5 py-0.5 font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">Seller Flow</span>
+              <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Seller Orders</h2>
+            </div>
+          </div>
+          <div class="flex flex-col gap-gutter-xs lg:col-span-5">
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Fulfillment workspace to pack artworks, schedule insured studio pickup, and update courier tracking numbers that sync to the buyer&#39;s Order Details.
+            </p>
+            <span class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">Delivered orders trigger Seller Payouts (#18)</span>
+          </div>
+          <div class="flex flex-wrap items-center justify-start gap-gutter-sm lg:col-span-3 lg:justify-end">
+            <a href="/seller-orders.html" class="inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface px-3 py-1.5 font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">desktop_windows</span>
+              <span data-design-text-token="label-sm">Desktop</span>
+            </a>
+            <a href="../seller-orders-mobile/SellerOrdersMobile.html" class="inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface px-3 py-1.5 font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">smartphone</span>
+              <span data-design-text-token="label-sm">Mobile</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- 18 -->
+        <article data-flow="seller" class="page-item grid grid-cols-1 items-center gap-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg shadow-sm lg:grid-cols-12">
+          <div class="flex items-center gap-gutter-md lg:col-span-4">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-light-secondary-container font-mono text-mono-sm text-light-secondary tabular-nums" data-design-text-token="mono-sm">18</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="w-fit rounded-full bg-light-secondary-container px-2.5 py-0.5 font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">Seller Flow</span>
+              <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Seller Payouts</h2>
+            </div>
+          </div>
+          <div class="flex flex-col gap-gutter-xs lg:col-span-5">
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Earnings ledger showing 48-hour bank settlements, payout status, and transparent 0% platform commission breakdowns for every completed sale.
+            </p>
+            <span class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">Linked bank details managed in Seller Profile (#19)</span>
+          </div>
+          <div class="flex flex-wrap items-center justify-start gap-gutter-sm lg:col-span-3 lg:justify-end">
+            <a href="/seller-payouts.html" class="inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface px-3 py-1.5 font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">desktop_windows</span>
+              <span data-design-text-token="label-sm">Desktop</span>
+            </a>
+            <a href="../seller-payouts-mobile/SellerPayoutsMobile.html" class="inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface px-3 py-1.5 font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">smartphone</span>
+              <span data-design-text-token="label-sm">Mobile</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- 19 -->
+        <article data-flow="seller" class="page-item grid grid-cols-1 items-center gap-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg shadow-sm lg:grid-cols-12">
+          <div class="flex items-center gap-gutter-md lg:col-span-4">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-light-secondary-container font-mono text-mono-sm text-light-secondary tabular-nums" data-design-text-token="mono-sm">19</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="w-fit rounded-full bg-light-secondary-container px-2.5 py-0.5 font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">Seller Flow</span>
+              <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Seller Profile</h2>
+            </div>
+          </div>
+          <div class="flex flex-col gap-gutter-xs lg:col-span-5">
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Studio identity and account settings where makers update their public craft lineage, workshop address, verification status, and payout bank details.
+            </p>
+            <span class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">End of Seller Studio Flow · Returns to Dashboard (#13)</span>
+          </div>
+          <div class="flex flex-wrap items-center justify-start gap-gutter-sm lg:col-span-3 lg:justify-end">
+            <a href="/seller-profile.html" class="inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface px-3 py-1.5 font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">desktop_windows</span>
+              <span data-design-text-token="label-sm">Desktop</span>
+            </a>
+            <a href="../seller-profile-mobile/SellerProfileMobile.html" class="inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface px-3 py-1.5 font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">smartphone</span>
+              <span data-design-text-token="label-sm">Mobile</span>
+            </a>
+          </div>
+        </article>
+
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full border-t border-light-outline-variant bg-light-surface">
+      <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-gutter-sm px-gutter-lg py-gutter-md sm:flex-row lg:px-gutter-xl">
+        <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">KalaSetu · Complete Application Flow Directory</span>
+        <a href="/index.html" class="font-label text-label-sm text-light-primary hover:underline" data-design-text-token="label-sm">Start at Role Gate</a>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    var activeFilter = 'all';
+    var searchQuery = '';
+
+    function applyFilters() {
+      var items = document.querySelectorAll('.page-item');
+      items.forEach(function (item) {
+        var flow = item.getAttribute('data-flow');
+        var text = item.textContent.toLowerCase();
+        var matchesFlow = activeFilter === 'all' || flow === activeFilter;
+        var matchesSearch = !searchQuery || text.indexOf(searchQuery) !== -1;
+        if (matchesFlow && matchesSearch) {
+          item.classList.remove('hidden');
+        } else {
+          item.classList.add('hidden');
+        }
+      });
+    }
+
+    function filterPages(flow) {
+      activeFilter = flow;
+      var buttons = document.querySelectorAll('.filter-btn');
+      buttons.forEach(function (btn) {
+        var isCurrent = btn.getAttribute('data-filter') === flow;
+        if (isCurrent) {
+          btn.className = 'filter-btn rounded-full bg-light-primary px-gutter-md py-2 font-label text-label-sm text-light-on-primary transition-colors duration-state-change';
+        } else {
+          btn.className = 'filter-btn rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-2 font-label text-label-sm text-light-on-surface transition-colors duration-state-change hover:bg-light-surface-container-low';
+        }
+      });
+      applyFilters();
+    }
+
+    function searchPages(value) {
+      searchQuery = (value || '').trim().toLowerCase();
+      applyFilters();
+    }
+  </script>
+
+
+<script src="/js/api.js"></script>
+</body></html>

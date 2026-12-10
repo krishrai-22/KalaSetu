@@ -1,0 +1,472 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KalaSetu Seller — Zero Commission on Selling</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#6E091C',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#8E2430',
+        'light-on-primary-container': '#FFA4A6',
+        'light-secondary': '#456274',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C5E4F9',
+        'light-on-secondary-container': '#496679',
+        'light-tertiary': '#003E32',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#005747',
+        'light-on-tertiary-container': '#85CBB6',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FCF8F7',
+        'light-on-background': '#1C1B1B',
+        'light-surface': '#FCF8F7',
+        'light-surface-dim': '#DDD9D8',
+        'light-surface-bright': '#FCF8F7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F3F2',
+        'light-surface-container': '#F1EDEC',
+        'light-surface-container-high': '#EBE7E6',
+        'light-surface-container-highest': '#E5E2E1',
+        'light-on-surface': '#1C1B1B',
+        'light-surface-variant': '#FBDBDB',
+        'light-on-surface-variant': '#574142',
+        'light-outline': '#8A7171',
+        'light-outline-variant': '#DEBFBF',
+        'light-inverse-surface': '#313030',
+        'light-inverse-on-surface': '#F4F0EF',
+        'light-inverse-primary': '#FFB3B4',
+        'dark-primary': '#FFB3B4',
+        'dark-on-primary': '#670317',
+        'dark-primary-container': '#8E2430',
+        'dark-on-primary-container': '#FFA4A6',
+        'dark-secondary': '#ACCBE0',
+        'dark-on-secondary': '#153444',
+        'dark-secondary-container': '#2D4A5C',
+        'dark-on-secondary-container': '#9BB9CE',
+        'dark-tertiary': '#8ED4BF',
+        'dark-on-tertiary': '#00382D',
+        'dark-tertiary-container': '#005747',
+        'dark-on-tertiary-container': '#85CBB6',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#141313',
+        'dark-on-background': '#E5E2E1',
+        'dark-surface': '#141313',
+        'dark-surface-dim': '#141313',
+        'dark-surface-bright': '#3A3939',
+        'dark-surface-container-lowest': '#0E0E0E',
+        'dark-surface-container-low': '#1C1B1B',
+        'dark-surface-container': '#201F1F',
+        'dark-surface-container-high': '#2A2A29',
+        'dark-surface-container-highest': '#353434',
+        'dark-on-surface': '#E5E2E1',
+        'dark-surface-variant': '#574142',
+        'dark-on-surface-variant': '#DEBFBF',
+        'dark-outline': '#A58A8A',
+        'dark-outline-variant': '#574142',
+        'dark-inverse-surface': '#E5E2E1',
+        'dark-inverse-on-surface': '#313030',
+        'dark-inverse-primary': '#A73741',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-lift': '220ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-lift': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-lift': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Space+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary selection:text-light-on-primary">
+  <div class="min-h-[1024px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Seller Header: Brand on Left, 4 Nav Buttons, Login / Register on Right -->
+    <header class="sticky top-0 z-30 w-full border-b border-light-outline-variant bg-light-surface">
+      <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md lg:px-gutter-xl">
+        <!-- Left: Logo + Seller Tag -->
+        <a href="/index.html" class="inline-flex items-center gap-gutter-sm rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+          <img src="/images/kalasetu-logo.png" alt="KalaSetu" class="h-10 w-auto object-contain">
+          <span class="rounded-full bg-light-surface-container-low border border-light-outline-variant px-2.5 py-0.5 font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">Seller</span>
+        </a>
+
+        <!-- Center/Right: 4 Navigation Buttons + Login / Register -->
+        <div class="flex flex-wrap items-center gap-gutter-sm lg:gap-gutter-md">
+          <nav aria-label="Seller sections" class="flex flex-wrap items-center gap-gutter-xs lg:gap-gutter-sm">
+            <a href="#sell-on-kalasetu" class="rounded-full px-gutter-md py-2 font-label text-label-lg text-light-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+              <span data-design-text-token="label-lg">Sell on KalaSetu</span>
+            </a>
+            <a href="#success-stories" class="rounded-full px-gutter-md py-2 font-label text-label-lg text-light-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+              <span data-design-text-token="label-lg">Success stories</span>
+            </a>
+            <a href="#services" class="rounded-full px-gutter-md py-2 font-label text-label-lg text-light-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+              <span data-design-text-token="label-lg">Services</span>
+            </a>
+            <a href="#faq" class="rounded-full px-gutter-md py-2 font-label text-label-lg text-light-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+              <span data-design-text-token="label-lg">FAQ</span>
+            </a>
+          </nav>
+
+          <a href="/seller-login.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary px-gutter-lg py-2.5 text-light-on-primary transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary active:scale-95">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Login / Register</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Section 1: Zero Commission on Selling Hero -->
+      <section id="sell-on-kalasetu" class="border-b border-light-outline-variant bg-light-surface">
+        <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-gutter-xl px-gutter-lg py-section lg:grid-cols-12 lg:gap-section lg:px-gutter-xl">
+          <div class="flex flex-col gap-gutter-lg lg:col-span-6">
+            <div class="inline-flex w-fit items-center gap-gutter-sm rounded-full border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-1.5">
+              <span class="material-symbols-outlined text-label-lg text-light-primary" aria-hidden="true">payments</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">0% Platform Commission</span>
+            </div>
+
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance">Zero commission on selling your craft.</h1>
+
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">Keep 100% of every sale on KalaSetu. List your studio pieces, accept direct commissions, and ship to collectors worldwide with zero middleman cuts.</p>
+
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+              <a href="/seller-register.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary px-gutter-lg py-3 text-light-on-primary transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary active:scale-95">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Start Selling Free</span>
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_forward</span>
+              </a>
+
+              <a href="#success-stories" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" class="inline-flex items-center justify-center gap-gutter-sm rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-lg py-3 text-light-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Read Artisan Stories</span>
+              </a>
+            </div>
+
+            <div class="grid grid-cols-3 gap-gutter-md border-t border-light-outline-variant pt-gutter-lg">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-headline text-headline-md text-light-primary tabular-nums" data-design-text-token="headline-md">0%</span>
+                <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Commission fee</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">48 hrs</span>
+                <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Direct bank payout</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">100%</span>
+                <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Studio price control</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="overflow-hidden rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md shadow-sm">
+              <img src="/images/products/etched-black-clay-surahi.jpg" alt="Artisan painting intricate details on handcrafted terracotta work in a sunlit studio" class="h-80 lg:h-96 w-full rounded-md object-contain">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Success Stories -->
+      <section id="success-stories" class="border-b border-light-outline-variant bg-light-surface-container-low">
+        <div class="mx-auto max-w-7xl px-gutter-lg py-section lg:px-gutter-xl">
+          <div class="mb-gutter-xl flex flex-col gap-gutter-sm max-w-2xl">
+            <span class="font-mono text-mono-sm uppercase tracking-wider text-light-primary" data-design-text-token="mono-sm">Success Stories</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">Artisans growing on their own terms.</h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant text-pretty" data-design-text-token="body-lg">Makers across regional craft clusters use KalaSetu to reach collectors directly without giving up margin.</p>
+          </div>
+
+          <div class="grid grid-cols-1 items-stretch gap-gutter-lg md:grid-cols-3">
+            <!-- Story 1 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex h-full flex-col justify-between rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg shadow-sm">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="overflow-hidden rounded-md bg-light-surface-container-low">
+                  <img src="/images/artisans/meera-devi.jpg" alt="Meera Devi holding a handcrafted black clay terracotta vessel in her Azamgarh studio" class="h-48 w-full object-contain">
+                </div>
+                <header class="flex flex-col gap-gutter-xs">
+                  <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">Azamgarh · Black Clay</span>
+                  <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Meera Devi</h3>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  &#34;Moving from seasonal melas to KalaSetu brought 38 direct studio orders a month—and zero commission meant we could hire two apprentices.&#34;
+                </p>
+              </div>
+              <div class="mt-gutter-lg border-t border-light-outline-variant pt-gutter-sm">
+                <span class="font-label text-label-sm text-light-secondary tabular-nums" data-design-text-token="label-sm">₹1.8L saved in fees this year</span>
+              </div>
+            </article>
+
+            <!-- Story 2 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex h-full flex-col justify-between rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg shadow-sm">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="overflow-hidden rounded-md bg-light-surface-container-low">
+                  <img src="/images/artisans/raghavendra-rao.jpg" alt="Raghavendra Rao weaving madder crimson and indigo ikat on a wooden handloom" class="h-48 w-full object-contain">
+                </div>
+                <header class="flex flex-col gap-gutter-xs">
+                  <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">Pochampally · Handloom Ikat</span>
+                  <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Raghavendra Rao</h3>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  &#34;Collectors now commission custom bridal sarees straight from our loom. We set our own timelines and keep every rupee of our craft.&#34;
+                </p>
+              </div>
+              <div class="mt-gutter-lg border-t border-light-outline-variant pt-gutter-sm">
+                <span class="font-label text-label-sm text-light-secondary tabular-nums" data-design-text-token="label-sm">14 custom commissions fulfilled</span>
+              </div>
+            </article>
+
+            <!-- Story 3 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex h-full flex-col justify-between rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg shadow-sm">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="overflow-hidden rounded-md bg-light-surface-container-low">
+                  <img src="/images/artisans/farida-begum.jpg" alt="Farida Begum carving walnut wood floral motifs in a sunlit Srinagar workshop" class="h-48 w-full object-contain">
+                </div>
+                <header class="flex flex-col gap-gutter-xs">
+                  <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">Srinagar · Walnut Woodcraft</span>
+                  <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Farida Begum</h3>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  &#34;Insured studio pickup took the worry out of shipping carved panels abroad. Buyers trust our provenance page from the first click.&#34;
+                </p>
+              </div>
+              <div class="mt-gutter-lg border-t border-light-outline-variant pt-gutter-sm">
+                <span class="font-label text-label-sm text-light-secondary tabular-nums" data-design-text-token="label-sm">Shipped to 9 countries</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Services -->
+      <section id="services" class="border-b border-light-outline-variant bg-light-surface">
+        <div class="mx-auto max-w-7xl px-gutter-lg py-section lg:px-gutter-xl">
+          <div class="mb-gutter-xl flex flex-col gap-gutter-sm max-w-2xl">
+            <span class="font-mono text-mono-sm uppercase tracking-wider text-light-secondary" data-design-text-token="mono-sm">Seller Services</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">Everything your studio needs to sell.</h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant text-pretty" data-design-text-token="body-lg">Built for independent makers—logistics, payouts, and provenance tools without technical overhead.</p>
+          </div>
+
+          <div class="grid grid-cols-1 gap-gutter-lg md:grid-cols-2">
+            <!-- Service 1 -->
+            <div class="flex items-start gap-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg">
+              <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-light-surface-container-low text-light-primary">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">local_shipping</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Insured Doorstep Pickup</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Scheduled courier pickup from your workshop with protective crating guidance and full transit coverage.
+                </p>
+              </div>
+            </div>
+
+            <!-- Service 2 -->
+            <div class="flex items-start gap-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg">
+              <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-light-surface-container-low text-light-secondary">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">account_balance_wallet</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">48-Hour Direct Payouts</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Funds settle directly to your linked bank account within 48 hours of delivery—with zero platform commission deducted.
+                </p>
+              </div>
+            </div>
+
+            <!-- Service 3 -->
+            <div class="flex items-start gap-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg">
+              <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-light-surface-container-low text-light-primary">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">auto_stories</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Studio &amp; Provenance Pages</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Dedicated storefront showcasing your craft lineage, materials, and studio process in English and regional languages.
+                </p>
+              </div>
+            </div>
+
+            <!-- Service 4 -->
+            <div class="flex items-start gap-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg">
+              <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-light-surface-container-low text-light-secondary">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">brush</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Bespoke Commission Desk</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Accept custom size, palette, or motif requests with milestone deposits and clear lead-time tracking.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: FAQ -->
+      <section id="faq" class="bg-light-surface-container-low">
+        <div class="mx-auto max-w-4xl px-gutter-lg py-section lg:px-gutter-xl">
+          <div class="mb-gutter-xl flex flex-col gap-gutter-sm">
+            <span class="font-mono text-mono-sm uppercase tracking-wider text-light-primary" data-design-text-token="mono-sm">FAQ</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">Common questions from sellers.</h2>
+          </div>
+
+          <div class="flex flex-col gap-gutter-md">
+            <details class="group rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg" open>
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-gutter-md font-title text-title-lg text-light-on-surface">
+                <span data-design-text-token="title-lg">Is there really zero commission on selling?</span>
+                <span class="material-symbols-outlined text-title-lg text-light-primary transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+              </summary>
+              <p class="mt-gutter-md font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Yes. KalaSetu charges 0% commission on your artwork and craft sales. You receive 100% of your listed price; standard payment gateway and shipping fees are transparently itemized at checkout.
+              </p>
+            </details>
+
+            <details class="group rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-gutter-md font-title text-title-lg text-light-on-surface">
+                <span data-design-text-token="title-lg">Who can register as a seller on KalaSetu?</span>
+                <span class="material-symbols-outlined text-title-lg text-light-primary transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+              </summary>
+              <p class="mt-gutter-md font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Independent artisans, fine artists, weaver collectives, and craft studios creating original or heritage-led handmade work in India can register with a quick studio verification.
+              </p>
+            </details>
+
+            <details class="group rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-gutter-md font-title text-title-lg text-light-on-surface">
+                <span data-design-text-token="title-lg">How and when do I receive payments?</span>
+                <span class="material-symbols-outlined text-title-lg text-light-primary transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+              </summary>
+              <p class="mt-gutter-md font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Payouts are transferred directly to your bank account via NEFT/IMPS within 48 hours of order delivery confirmation.
+              </p>
+            </details>
+
+            <details class="group rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-gutter-md font-title text-title-lg text-light-on-surface">
+                <span data-design-text-token="title-lg">How does shipping work for fragile items?</span>
+                <span class="material-symbols-outlined text-title-lg text-light-primary transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+              </summary>
+              <p class="mt-gutter-md font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Once an order is placed, you schedule a pickup from your studio. Our logistics partners provide transit insurance and fragile-handling labels for pottery, woodcraft, and framed art.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="w-full border-t border-light-outline-variant bg-light-surface">
+      <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-gutter-sm px-gutter-lg py-gutter-md sm:flex-row lg:px-gutter-xl">
+        <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">KalaSetu · Connecting Makers &amp; Collectors</span>
+        <a href="/index.html" class="font-label text-label-sm text-light-primary hover:underline" data-design-text-token="label-sm">Switch to Buyer or Seller gate</a>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Seller Login / Register Dialog -->
+  <div id="seller-auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-light-on-surface/50 p-gutter-lg" role="dialog" aria-modal="true" aria-labelledby="seller-auth-title">
+    <div class="w-full max-w-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg shadow-lg">
+      <div class="mb-gutter-md flex items-center justify-between">
+        <h2 id="seller-auth-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Seller Login / Register</h2>
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close dialog" onclick="closeSellerAuth()" class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <p class="mb-gutter-lg font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+        Enter your mobile number or studio email to sign in or open your zero-commission KalaSetu storefront.
+      </p>
+      <form onsubmit="event.preventDefault(); closeSellerAuth();" class="flex flex-col gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Phone or Email</span>
+          <input type="text" placeholder="+91 98765 43210 or studio@kalasetu.in" class="w-full rounded-md border border-light-outline-variant bg-light-surface px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:outline-none focus:ring-1 focus:ring-light-primary">
+        </label>
+        <button type="submit" class="inline-flex w-full items-center justify-center rounded-full bg-light-primary px-gutter-lg py-3 text-light-on-primary transition-colors duration-state-change hover:bg-light-primary-container">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Continue to Seller Studio</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function openSellerAuth() {
+      var modal = document.getElementById('seller-auth-modal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+    function closeSellerAuth() {
+      var modal = document.getElementById('seller-auth-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+  </script>
+
+
+<script src="/js/api.js"></script>
+</body></html>
