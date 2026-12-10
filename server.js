@@ -20,12 +20,18 @@ if (fs.existsSync(envPath)) {
   }
 }
 
-const { initDb } = require('./db/database');
+const {
+  initDb,
+  checkpointDb,
+  saveUploadedMedia,
+  getUploadedMedia,
+  UPLOADS_DIR
+} = require('./db/database');
 const { authMiddleware } = require('./middleware/auth');
 
 initDb();
 
-const uploadsDir = path.join(__dirname, 'uploads');
+const uploadsDir = UPLOADS_DIR;
 if (!fs.existsSync(uploadsDir)) fs.mkdirSync(uploadsDir, { recursive: true });
 
 const storage = multer.diskStorage({
@@ -46,10 +52,28 @@ app.use(express.urlencoded({ extended: true, limit: '15mb' }));
 
 app.use(express.static(path.join(__dirname, 'public')));
 app.use('/uploads', express.static(uploadsDir));
+app.get('/uploads/:filename', (req, res, next) => {
+  const media = getUploadedMedia(req.params.filename);
+  if (!media || !media.data) return next();
+  res.setHeader('Content-Type', media.mime_type || 'image/jpeg');
+  res.setHeader('Cache-Control', 'public, max-age=31536000');
+  res.send(media.data);
+});
+
+function persistFileToDb(file) {
+  if (!file || !file.path) return;
+  try {
+    const buf = fs.readFileSync(file.path);
+    saveUploadedMedia(file.filename, file.mimetype, buf);
+  } catch (err) {
+    console.error('Failed to persist upload to SQLite:', err.message);
+  }
+}
 
 // Single image upload endpoint
 app.post('/api/upload', authMiddleware, upload.single('image'), (req, res) => {
   if (!req.file) return res.status(400).json({ error: 'No image file provided' });
+  persistFileToDb(req.file);
   res.json({ url: '/uploads/' + req.file.filename });
 });
 
@@ -58,6 +82,7 @@ app.post('/api/upload/multiple', authMiddleware, upload.array('images', 10), (re
   if (!req.files || req.files.length === 0) {
     return res.status(400).json({ error: 'No image files provided' });
   }
+  req.files.forEach(persistFileToDb);
   const urls = req.files.map(f => '/uploads/' + f.filename);
   res.json({ urls });
 });
@@ -87,6 +112,21 @@ app.get('*', (req, res) => {
   }
 });
 
-app.listen(PORT, () => {
+const server = app.listen(PORT, () => {
   console.log(`\n  KalaSetu server running at http://localhost:${PORT}\n`);
 });
+
+function gracefulShutdown(signal) {
+  console.log(`Received ${signal}; flushing SQLite WAL and closing server...`);
+  server.close(() => {
+    checkpointDb();
+    process.exit(0);
+  });
+  setTimeout(() => {
+    checkpointDb();
+    process.exit(0);
+  }, 3000).unref();
+}
+
+process.on('SIGTERM', () => gracefulShutdown('SIGTERM'));
+process.on('SIGINT', () => gracefulShutdown('SIGINT'));

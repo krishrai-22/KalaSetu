@@ -9,6 +9,9 @@ services:
     envVars:
       - key: PORT
         value: 3000
+      # Uncomment below if you attach a Render Persistent Disk mounted at /data:
+      # - key: DATA_DIR
+      #   value: /data
       - key: CLOUDFLARE_ACCOUNT_ID
         sync: false
       - key: CLOUDFLARE_API_TOKEN

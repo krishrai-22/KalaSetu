@@ -76,6 +76,15 @@ Open **`http://localhost:3000`** in your browser.
 
 ---
 
+## Deploying Online (Railway / Render)
+
+Because KalaSetu uses SQLite (`better-sqlite3`) and local media uploads, all persistent state (`kalasetu.db` and `uploads/`) automatically honors `DATA_DIR` (or Railway's `RAILWAY_VOLUME_MOUNT_PATH`):
+
+- **On Railway:** Connect `krishrai-22/KalaSetu`, add your `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN`, and `JWT_SECRET` environment variables, and attach a **Volume mounted at `/data`** (set `DATA_DIR=/data`). On first boot, the server copies the pre-seeded database and uploads into `/data` automatically, persists uploaded/AI photos in SQLite (`uploaded_media`), and checkpoints WAL journals cleanly on shutdown.
+- **On Render:** Uses `render.yaml` (`npm install` → `npm start`, health check `/api/health`). Attach a persistent disk at `/data` for permanent cross-redeploy storage.
+
+---
+
 ## Demo Accounts
 
 | Role | Email | Password |

@@ -1,7 +1,7 @@
 const express = require('express');
 const fs = require('fs');
 const path = require('path');
-const { getDb } = require('../db/database');
+const { getDb, UPLOADS_DIR, saveUploadedMedia, getUploadedMedia } = require('../db/database');
 
 const router = express.Router();
 
@@ -103,12 +103,18 @@ async function resolveImagePart(imagePath) {
   if (imagePath.startsWith('/uploads/') || imagePath.startsWith('/images/')) {
     const absPath = imagePath.startsWith('/images/')
       ? path.join(__dirname, '..', 'public', imagePath)
-      : path.join(__dirname, '..', imagePath);
+      : path.join(UPLOADS_DIR, path.basename(imagePath));
     if (fs.existsSync(absPath)) {
       const ext = path.extname(absPath).toLowerCase();
       const mimeType = ext === '.png' ? 'image/png' : ext === '.webp' ? 'image/webp' : 'image/jpeg';
       const data = fs.readFileSync(absPath).toString('base64');
       return { inlineData: { mimeType, data } };
+    }
+    if (imagePath.startsWith('/uploads/')) {
+      const media = getUploadedMedia(path.basename(imagePath));
+      if (media && media.data) {
+        return { inlineData: { mimeType: media.mime_type || 'image/jpeg', data: Buffer.from(media.data).toString('base64') } };
+      }
     }
     return null;
   }
@@ -374,7 +380,7 @@ async function generateStudioImages(imageUrl, prompts) {
   const cfToken = process.env.CLOUDFLARE_API_TOKEN.trim();
   const cfUrl = `https://api.cloudflare.com/client/v4/accounts/${cfAccount}/ai/run/${CLOUDFLARE_IMG2IMG_MODEL}`;
 
-  const uploadsDir = path.join(__dirname, '..', 'uploads');
+  const uploadsDir = UPLOADS_DIR;
   if (!fs.existsSync(uploadsDir)) fs.mkdirSync(uploadsDir, { recursive: true });
 
   let lastError = null;
@@ -401,8 +407,10 @@ async function generateStudioImages(imageUrl, prompts) {
       const buf = Buffer.from(data.result.image, 'base64');
       const isPng = buf[0] === 0x89 && buf[1] === 0x50;
       const ext = isPng ? '.png' : '.jpg';
+      const mimeType = isPng ? 'image/png' : 'image/jpeg';
       const filename = `ai-studio-${Date.now()}-${idx + 1}${ext}`;
       fs.writeFileSync(path.join(uploadsDir, filename), buf);
+      saveUploadedMedia(filename, mimeType, buf);
       return `/uploads/${filename}`;
     } catch (err) {
       clearTimeout(timer);
@@ -689,59 +697,14 @@ router.post('/enhance-photos', async (req, res) => {
     });
   }
 
-  const imagePart = await resolveImagePart(image_url);
-  if (!imagePart || !imagePart.inlineData?.data) {
-    return res.status(400).json({ error: 'Could not read the uploaded image.' });
-  }
-
-  const sourceBuf = Buffer.from(imagePart.inlineData.data, 'base64');
-  const sourceMime = imagePart.inlineData.mimeType || 'image/jpeg';
-  const sourceExt = sourceMime.includes('png') ? 'png' : sourceMime.includes('webp') ? 'webp' : 'jpg';
   const itemHint = [context.title, context.art_style, context.product_type].filter(Boolean).join(', ') || 'handcrafted product';
-
-  const cfAccount = process.env.CLOUDFLARE_ACCOUNT_ID.trim();
-  const cfToken = process.env.CLOUDFLARE_API_TOKEN.trim();
-  const cfUrl = `https://api.cloudflare.com/client/v4/accounts/${cfAccount}/ai/run/${CLOUDFLARE_IMG2IMG_MODEL}`;
-
   const anglePrompts = [
     `Keep the exact ${itemHint} from the reference photo unchanged in shape, colors, patterns, and craft details. Place it on a warm neutral cream linen pedestal from a clean 3/4 front angle with soft diffused natural studio lighting, balanced shadows, and a minimal gallery backdrop.`,
     `Keep the exact ${itemHint} from the reference photo unchanged in material, colors, and motifs. Show a close-up detail angle focusing on its handcrafted surface texture and artisan finish under warm directional studio lighting with a clean soft-focus gallery background.`,
     `Keep the exact ${itemHint} from the reference photo unchanged in design and proportions. Show it from an alternate side angle resting on a warm natural teak wood plinth with soft ambient daylight and a clean, uncluttered gallery background.`
   ];
 
-  const uploadsDir = path.join(__dirname, '..', 'uploads');
-  if (!fs.existsSync(uploadsDir)) fs.mkdirSync(uploadsDir, { recursive: true });
-
-  let lastError = null;
-  const results = await Promise.all(anglePrompts.map(async (promptText, idx) => {
-    try {
-      const form = new FormData();
-      form.append('prompt', promptText);
-      form.append('input_image_0', new Blob([sourceBuf], { type: sourceMime }), `source.${sourceExt}`);
-
-      const cfRes = await fetch(cfUrl, {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${cfToken}` },
-        body: form
-      });
-      const data = await cfRes.json();
-      if (!cfRes.ok || !data.success || !data.result?.image) {
-        lastError = data.errors?.[0]?.message || 'Cloudflare img2img failed';
-        return null;
-      }
-      const buf = Buffer.from(data.result.image, 'base64');
-      const isPng = buf[0] === 0x89 && buf[1] === 0x50;
-      const ext = isPng ? '.png' : '.jpg';
-      const filename = `ai-studio-${Date.now()}-${idx + 1}${ext}`;
-      fs.writeFileSync(path.join(uploadsDir, filename), buf);
-      return `/uploads/${filename}`;
-    } catch (err) {
-      lastError = err.message;
-      return null;
-    }
-  }));
-
-  const generatedUrls = results.filter(Boolean);
+  const { generated_urls: generatedUrls, lastError } = await generateStudioImages(image_url, anglePrompts);
   res.json({
     mode: generatedUrls.length > 0 ? 'cloudflare-img2img' : 'fallback',
     model: CLOUDFLARE_IMG2IMG_MODEL,
