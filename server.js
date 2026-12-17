@@ -61,7 +61,7 @@ if (hasReactBuild) {
 app.get('/uploads/:filename', async (req, res, next) => {
   try {
     const media = await getUploadedMedia(req.params.filename);
-    if (!media || !media.data) return next();
+    if (!media || !media.data) return res.status(404).end();
     res.setHeader('Content-Type', media.mime_type || 'image/jpeg');
     res.setHeader('Cache-Control', 'public, max-age=31536000');
     res.send(media.data);
